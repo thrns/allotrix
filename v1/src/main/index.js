@@ -79,3 +79,29 @@ autoUpdater.on('error', (err) => {
 
 autoUpdater.on('download-progress', (progressObj) => {
   let log_message = 'Download speed: ' + progressObj.bytesPerSecond;
+  log_message += ' - Downloaded ' + progressObj.percent + '%';
+  log_message += ' (' + progressObj.transferred + '/' + progressObj.total + ')';
+  console.log(log_message);
+});
+
+autoUpdater.on('update-downloaded', (info) => {
+  console.log('Update downloaded:', info);
+  const dialogOpts = {
+    type: 'info',
+    buttons: ['Restart', 'Later'],
+    title: 'Application Update',
+    message: process.platform === 'win32' ? info.releaseNotes : info.releaseName,
+    detail: 'A new version has been downloaded. Restart the application to apply the updates.',
+  };
+  dialog.showMessageBox(dialogOpts).then((returnVal) => {
+    if (returnVal.response === 0) {
+      autoUpdater.quitAndInstall();
+    }
+  });
+});
+
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
+});
