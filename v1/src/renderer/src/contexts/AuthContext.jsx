@@ -56,3 +56,32 @@ const AuthState = ({ children }) => {
         event.preventDefault();
         try {
             setLoaderContextLoading(true);
+            await sendPasswordResetEmail(webAuth, newUser.email);
+            toast.success('Password reset mail has been sent to your email ID.');
+            setLoaderContextLoading(false);
+        } catch (error) {
+            console.error(error);
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[350px] px-4 py-2 border border-allotrix-std rounded-md`}>
+                    <h3 className='font-bold font-allotrix-font-secondary text-allotrix-text text-lg'>
+                    Error!
+                    </h3>
+                    <p className='font-allotrix-font-secondary text-[gray] text-sm mt-1'>
+                    Enter your email ID to get a password reset mail.
+                                        </p>
+                </div>
+            ));
+            setLoaderContextLoading(false);
+        }
+    };
+
+    const handleSignOut = async () => {
+        try {
+            setLoaderContextLoading(true);
+            await webAuth.signOut();
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[350px] px-4 py-2 border border-[green] rounded-md`}>
+                    <h3 className='font-bold font-allotrix-font-secondary text-allotrix-text text-lg'>
+                    Success!
+                    </h3>
+                    <p className='font-allotrix-font-secondary text-[gray] text-sm mt-1'>
