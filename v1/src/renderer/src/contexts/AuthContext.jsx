@@ -85,3 +85,32 @@ const AuthState = ({ children }) => {
                     Success!
                     </h3>
                     <p className='font-allotrix-font-secondary text-[gray] text-sm mt-1'>
+                    You are signed out
+                                        </p>
+                </div>
+            ));
+            setUser(null);
+            setLoaderContextLoading(false);
+            navigate('/login');
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(webAuth, (user) => {
+            setUser(user);
+            setLoading(false); // Auth state has been determined
+        });
+
+        return () => unsubscribe();
+    }, []);
+
+    return (
+        <AuthContext.Provider value={{ user, loading, handleSignOut, handlePasswordReset, newUser, setNewUser, handleLogin }}>
+            {children}
+        </AuthContext.Provider>
+    );
+};
+
+export default AuthState;
