@@ -169,3 +169,89 @@ const SetupState = ({ children }) => {
     useEffect(()=>{
         setSetup(prevSetup => ({
             ...prevSetup,
+            emailSubject: emailSubject
+            
+          }));
+        
+      }, [emailSubject])
+
+    //update -> email template changes
+    useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            emailHtml: chosenEmailTemplate
+            
+          }));
+        
+      }, [chosenEmailTemplate])
+    
+    
+
+    //update -> automation preference changes
+     useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            automationPreference: automationPreference
+            
+          }));
+        
+      }, [automationPreference])
+    
+
+
+
+
+    //button fucntions 
+
+    const nextStep = () => {
+        setCurrentStep(currentStep + 1);
+    };
+
+    const prevStep = () => {
+        if(currentStep < 0){
+            setCurrentStep(0)
+        }
+        setCurrentStep(currentStep - 1);
+    };
+
+    //============Push data to firebase=========
+
+
+  
+
+    async function writeSetUpDataToRealDb(UID, displayName, photo) {
+        try {
+            let MatrixData = countryData
+            //============cleaning matrix data==================
+            let DupMatrix = {};
+
+            for (let committee in MatrixData) {
+              if (!DupMatrix.hasOwnProperty(committee)) {
+                DupMatrix[committee] = {};
+              }
+              for (let pertinency in MatrixData[committee]) {
+                if (!DupMatrix.hasOwnProperty(pertinency)) {
+                  DupMatrix[committee][pertinency] = [];
+                }
+                for (let country of MatrixData[committee][pertinency]) {
+                  if (!DupMatrix[committee][pertinency].includes(country)) {
+                    DupMatrix[committee][pertinency].push(country);
+                  }
+                }
+              }
+            }
+          
+            MatrixData = DupMatrix;
+          
+            for (let committee in MatrixData) {
+              const mostPertinent = MatrixData[committee]["mostPertinent"];
+              const moderatelyPertinent = MatrixData[committee]["moderatelyPertinent"];
+              const leastPertinent = MatrixData[committee]["leastPertinent"];
+          
+              const filteredModeratelyPertinent = moderatelyPertinent.filter(
+                (country) => !mostPertinent.includes(country),
+              );
+          
+              const filteredLeastPertinent = leastPertinent.filter(
+                (country) => !moderatelyPertinent.includes(country),
+              );
