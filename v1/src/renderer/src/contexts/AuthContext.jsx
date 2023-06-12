@@ -27,3 +27,32 @@ const AuthState = ({ children }) => {
     //     }
     // };
 
+    // Manual Login
+    const handleLogin = async (event) => {
+        event.preventDefault();
+        try {
+            setLoaderContextLoading(true);
+            await signInWithEmailAndPassword(webAuth, newUser.email, newUser.password);
+            setNewUser({ email: "", password: "" });
+            setLoaderContextLoading(false);
+            navigate('/');
+        } catch (error) {
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[350px] px-4 py-2 border border-allotrix-std rounded-md`}>
+                    <h3 className='font-bold font-allotrix-font-secondary text-allotrix-text text-lg'>
+                    Login Error! 
+                    </h3>
+                    <p className='font-allotrix-font-secondary text-[gray] text-sm mt-1'>
+                    Check your credentials or check if you had signed up.
+                    </p>
+                </div>
+            ));
+            setLoaderContextLoading(false);
+            console.error(error);
+        }
+    };
+
+    const handlePasswordReset = async (event) => {
+        event.preventDefault();
+        try {
+            setLoaderContextLoading(true);
