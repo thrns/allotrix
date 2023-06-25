@@ -20,3 +20,25 @@ const MatrixState = ({ children }) => {
         try {
             const snapshot = await get(nodeRef);
             if(snapshot.exists()) {
+                const data = snapshot.val();
+                const dataArray = Object.keys(data).map(key => ({
+                    committeeName: key,
+                    ...data[key]
+                }));
+                setCommitteeMatrix(dataArray);
+            }
+        } catch (error) {
+            console.error('Error checking node existence:', error);
+        }
+    }
+
+    const deleteCommittee = async (committeeName) => {
+        const originalMatrixRef = ref(allotrixRealDb, `matrixData/${user?.uid}/originalMatrix/${committeeName}`);
+        const allotmentMatrixRef = ref(allotrixRealDb, `matrixData/${user?.uid}/allotmentMatrix/${committeeName}`);
+        try {
+            const originalSnapshot = await get(originalMatrixRef);
+            if (originalSnapshot.exists()) {
+                await remove(originalMatrixRef);
+            } else {
+                console.error(`${committeeName} not found in originalMatrix`);
+            }
