@@ -42,3 +42,24 @@ const MatrixState = ({ children }) => {
             } else {
                 console.error(`${committeeName} not found in originalMatrix`);
             }
+            
+            const allotmentSnapshot = await get(allotmentMatrixRef);
+            if (allotmentSnapshot.exists()) {
+                await remove(allotmentMatrixRef);
+            } else {
+                console.error(`${committeeName} not found in allotmentMatrix`);
+            }
+            setCommitteeMatrix((prev) => prev.filter(item => item.committeeName !== committeeName));
+        } catch (error) {
+            console.error('Error deleting committee:', error);
+        }
+    }
+
+    return (
+        <MatrixContext.Provider value={{ committeeMatrix, deleteCommittee }}>
+            {children}
+        </MatrixContext.Provider>
+    )
+}
+
+export default MatrixState;
