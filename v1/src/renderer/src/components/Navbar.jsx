@@ -45,3 +45,26 @@ const Navbar = ({ openSidebar }) => {
           trigger={
             <button className="rounded-full border border-allotrix-std h-[35px] w-[35px]">
               <img className="rounded-full" src={user?.photoURL} alt="AV" />
+            </button>
+          }
+        >
+          {(close) => (
+            <aside className="rounded-md bg-[#161616] w-[100px] text-allotrix-text border border-solid border-allotrix-std flex flex-col items-center p-2 gap-2">
+              <p className="font-allotrix-font-secondary">
+                {user?.displayName}
+              </p>
+              <button
+                onClick={handleSignOut}
+                className="bg-allotrix-std hover:bg-[#161616] border-allotrix-std border transition-all delay-75 ease-out border-solid w-full text-[white] rounded-md py-[5px]"
+              >
+                Log Out
+              </button>
+            </aside>
+          )}
+        </Popup>
+      </aside>
+    </header>
+  );
+};
+
+export default Navbar;
