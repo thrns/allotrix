@@ -83,3 +83,89 @@ const SetupState = ({ children }) => {
         emailHtml: chosenEmailTemplate,
         automationPreference: automationPreference,
 
+    });
+    
+    
+    // Update -> Sheet id changes
+
+    useEffect(() => {
+
+        setSetup(prevSetup => ({
+          ...prevSetup,
+          sheet: spreadsheetID
+        }));
+      }, [spreadsheetID]);
+
+    // Update -> pert changes
+      useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            constraints: {
+                mostPertinent: mostPert,
+                moderatelyPertinent: modPert,
+                leastPertinent: leastPert
+              }
+            
+          }));
+        
+      }, [mostPert, modPert, leastPert])
+    
+      // Update -> committees change
+      useEffect(() => {
+        const updatedCommittees = committees.map(committee => {
+            if (committee.delegation.toLowerCase().includes("double delegation")) {
+                if (!committee.name.toLowerCase().includes("double delegation")){
+                    return {
+                        ...committee,
+                        name: `${committee.name} - Double Delegation`
+                  };
+            }
+           
+          }
+          return committee;
+        });
+      
+        setSetup(prevSetup => ({
+          ...prevSetup,
+          committees: updatedCommittees
+        }));
+
+
+      }, [committees]);
+      
+
+
+    // Update -> matrix changes
+    useEffect(() => {
+        setSetup(prevSetup => ({
+          ...prevSetup,
+          countryData: countryData
+        }));
+      }, [countryData]);
+
+    // Update -> matrix changes (size)
+
+    useEffect(() => {
+        setSetup(prevSetup => ({
+          ...prevSetup,
+          countryDataSize: comSize
+        }));
+      }, [comSize]);
+
+
+    //update -> email changes
+     useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            email: email
+            
+          }));
+        
+      }, [email])
+    
+
+
+    //update -> email subject changes
+    useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
