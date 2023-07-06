@@ -45,3 +45,51 @@ const AddCommittee = () => {
           setErrors(prevErrors => ({ ...prevErrors, committees: "Can't leave committee fields empty" }));
           return;
         }
+        if(!noRepeat){
+            setErrors(prevErrors => ({ ...prevErrors, committees: "Duplicate committees cannot exist!" }));
+            return
+        }
+      
+        nextStep();
+      };
+
+    // Validate spreadsheet link
+    const validateSpreadsheetLink = (link) => {
+        const regex = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[a-zA-Z0-9-_]+\/?/;
+        const regexID = /\/spreadsheets\/d\/([^/]+)/;
+
+        const match = link.match(regexID);
+        const spreadsheetIdMain = match && match[1] ? match[1] : "error";
+        setSpreadsheetID(spreadsheetIdMain);
+        return regex.test(link);
+    }
+
+    // onChange spreadsheet link
+    const pasteSheetLink = (event) => {
+        event.preventDefault();
+        const link = event.clipboardData.getData('text/plain');
+        setSpreadsheet(link)
+        console.log("add coms: ", spreadsheet)
+        if(validateSpreadsheetLink(link)) {
+            setErrors({...errors, spreadsheet: "Linked successfully"});
+            setSheetLinkStatus(true);
+        } else {
+            setErrors({...errors, spreadsheet: "Error: Please enter a valid link"});
+            setSheetLinkStatus(false);
+        }
+    }
+
+    // Add a committee
+    const addCommittee = () => {
+        for (const committee of committees) {
+            if (committee.name === '' || committee.members === '') {
+                setErrors({ ...errors, committees: 'Error: Cannot leave a field empty' });
+                return;
+            }
+        }
+        setErrors({ ...errors, committees: '' });
+        setCommittees([...committees, {
+            name: ''.toUpperCase(),
+            delegation: 'Single Delegation',
+            members: null
+        }]);
