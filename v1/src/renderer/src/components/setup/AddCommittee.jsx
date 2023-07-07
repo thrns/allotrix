@@ -93,3 +93,51 @@ const AddCommittee = () => {
             delegation: 'Single Delegation',
             members: null
         }]);
+    };
+
+    // Remove a committee
+    const removeCommittee = (index) => {
+        const newCommittees = [...committees];
+        newCommittees.splice(index, 1);
+        setCommittees(newCommittees);
+    };
+
+    // onChange for inputs
+    const handleInputChange = (index, event) => {
+        const newCommittees = [...committees];
+        newCommittees[index][event.target.name] = event.target.value;
+        setCommittees(newCommittees);
+    };
+
+    const handleClear = ()=>{
+        InputRef.current.value = ""
+    }
+
+    return (
+        <main>
+            <section className='border-2 border-allotrix-std rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                    <h3 className='flex items-center gap-1'>
+                        Enter spreadsheet link
+                        <span className='text-2xl'>
+                            <IoHelpCircle />
+                        </span>
+                    </h3>
+                </nav>
+                <div className='px-5 py-6'>
+                    <article className='flex items-center gap-3'>
+                        <input ref ={InputRef} value={spreadsheet} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="text" placeholder="Paste your drive link here" onPaste={pasteSheetLink} readOnly />
+                        <button onClick={handleClear} className='rounded-md text-2xl text-[white] px-4 py-[8px] border-[1px] border-allotrix-std bg-allotrix-bg active:scale-95'>
+                            <IoCloseSharp/>
+                        </button>
+                        <div className={`${sheetLinkStatus ? 'bg-[#039500]' : 'bg-allotrix-std'} rounded-md text-lg text-[white] px-4 py-[8px]`}>
+                            {
+                                spreadsheet ? (sheetLinkStatus ? <>Linked</> : <>Invalid</>) : <>Link</>
+                            }
+                        </div>
+                    </article>
+                    <p className={`${sheetLinkStatus ? 'text-[#039500]' : 'text-allotrix-std'} text-sm mt-1`}>
+                        {errors.spreadsheet}
+                    </p>
+                </div>
+            </section>
