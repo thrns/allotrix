@@ -255,3 +255,88 @@ const SetupState = ({ children }) => {
               const filteredLeastPertinent = leastPertinent.filter(
                 (country) => !moderatelyPertinent.includes(country),
               );
+          
+              MatrixData[committee]["moderatelyPertinent"] = filteredModeratelyPertinent;
+              MatrixData[committee]["leastPertinent"] = filteredLeastPertinent;
+            }
+            //===================matrix data cleaned==================
+
+            console.log("cleaned matrix data")
+          const displayNameMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/displayName`);
+          const photoURLMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/PhotoURL`);
+      
+          const allotmentMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/allotmentMatrix`);
+          const originalMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/originalMatrix`);
+      
+          await set(allotmentMatrixRef, MatrixData);
+          console.log("allotmentMatrix updated successfully");
+      
+          await set(originalMatrixRef, MatrixData);
+          console.log("original matrix updated successfully");
+      
+          await set(displayNameMatrixRef, { displayName });
+          console.log("displayName updated successfully");
+      
+          await set(photoURLMatrixRef, { photoURL: photo });
+          console.log("photoURL updated successfully");
+
+        } 
+        catch (error) {
+          console.error("Error writing to real-time database:", error);
+          throw error; 
+        }
+      }
+      
+
+
+      async function writeSetUpDataFirestore(uid, htmlData, spreadsheetId, email, emailSubject, automationPreference) {
+        try {
+            // Set HTML ----> "user_html" 
+            await setDoc(doc(allotrixDb, 'user_html', uid), {
+                htmlData: htmlData
+            });
+    
+            // Update or set ----> "user_data"
+            const userDataDocRef = doc(allotrixDb, 'user_data', uid);
+            const userDataDocSnap = await getDoc(userDataDocRef);
+    
+            if (userDataDocSnap.exists()) {
+                await updateDoc(userDataDocRef, {
+                    spreadSheetLink: spreadsheetId,
+                    allotmentEmail: email,
+                    emailSubject: emailSubject,
+                    automationPreference: automationPreference,
+                });
+            }
+            else{
+                return false
+            }
+    
+            console.log("Setup Successful");
+        } catch (error) {
+            console.error("Error writing data to Firestore:", error);
+        }
+    }
+
+    return (
+        <SetupContext.Provider value={{ 
+            setup,
+            sheetLinkStatus, setSheetLinkStatus, 
+            currentStep, setCurrentStep, nextStep, prevStep, 
+            committees, setCommittees, spreadsheet, setSpreadsheet, spreadsheetID, setSpreadsheetID,
+            mostPert, setMostPert, modPert, setModPert, leastPert, setLeastPert, 
+            comSize, setComSize, countryData,  setCountryData,
+            emailSubject, setEmailSubject, email, setEmail,
+            automationPreference, setautomationPreference, chosenEmailTemplate, setChosenEmailTemplate,
+            writeSetUpDataToRealDb, writeSetUpDataFirestore, matrixData
+
+            
+
+            }}>
+            {children}
+        </SetupContext.Provider>
+    )
+}
+
+export default SetupState;
+
