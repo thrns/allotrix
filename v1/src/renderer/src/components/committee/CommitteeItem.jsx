@@ -11,3 +11,16 @@ const CommitteeItem = ({ name, size, removeCommittee }) => {
   return (
     <article className="bg-[#232323] p-8 rounded-lg h-96% w-96% flex justify-between items-center border border-allotrix-std">
         <h2 className="text-[#ffffff] text-lg font-bold">
+          {name}
+        </h2>
+        <article className='flex items-center gap-20'>
+          <h2 className="text-[#6D6969] mt-1 align items-center text-lg">
+            Committee Size: {size}
+          </h2>
+          {
+            removeCommittee && (
+              <Popup  overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} trigger={<button onClick={() => deleteCommittee(name)} className='text-2xl p-1 rounded-lg bg-allotrix-std'>
+                <AiFillDelete />
+              </button>} modal nested>
+                {
+                  (close) => (
