@@ -24,3 +24,15 @@ const CommitteeItem = ({ name, size, removeCommittee }) => {
               </button>} modal nested>
                 {
                   (close) => (
+                    <Confirmation title={'Are you sure you want to remove this committee?'} onNo={() => close()} onYes={() => deleteCommittee(name)} />
+                  )
+                }
+              </Popup>
+            )
+          }
+        </article>
+    </article>
+  )
+}
+
+export default CommitteeItem;
