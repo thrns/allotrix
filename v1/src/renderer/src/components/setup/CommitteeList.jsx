@@ -58,3 +58,23 @@ const CommitteeList = ({ committees ,countryMat}) => {
                         <Popup trigger={<button className='text-allotrix-text ml-4'>
                         <BiDotsVerticalRounded className='text-2xl' />
                         </button>}>
+                            {
+                                (close) => (
+                                    <aside className='rounded-md bg-allotrix-setup w-[100px] text-allotrix-text border border-solid border-allotrix-std flex flex-col items-center p-2 gap-2'>
+                                        <button onClick={()=>handleClick(committee.name)} className='text-[white] rounded-md py-[5px]'>
+                                            View Live
+                                        </button>
+                                    </aside>
+                                )
+                            }
+                        </Popup>
+                    )}
+          </div>
+        </div>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+export default CommitteeList;
