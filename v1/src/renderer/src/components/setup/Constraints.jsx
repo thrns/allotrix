@@ -80,3 +80,30 @@ const Constraints = () => {
                     </h3>
                     <h4 className='w-full text-xl text-[white]'>
                         -&gt;
+                    </h4>
+                    <input name='leastPert' className='border-none w-full outline-none text-lg px-2 py-[8px] rounded-md' onChange={handleChangeLeastP} value={leastPert} placeholder={0} type="number" />
+                    <button className='text-2xl text-[white]'>
+                        <IoHelpCircle />
+                    </button>
+                </article>
+                <p className='text-allotrix-std text-sm mt-1'>
+                        {errors.pertError}
+                    </p>
+            </div>
+        </section>
+        <div className='justify-end flex items-center gap-3 '>
+       
+                    <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                    <FaArrowLeft /> Prev
+                    </button>
+            
+                    <button onClick={handleNext} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                    Next <FaArrowRight />
+                    </button>
+
+              </div>
+    </main>
+  )
+}
+
+export default Constraints;
