@@ -59,3 +59,64 @@ const CustomInput = () => {
         if (
           committee.mostPertinent.length === 0 ||
           committee.moderatelyPertinent.length === 0 ||
+          committee.leastPertinent.length === 0
+        ) {
+          setErrors(prevErrors => ({
+            ...prevErrors,
+            matrixError: `Fields in ${committeeName} are empty.`
+          }));
+          return; // Stop further iteration for this committee
+        }
+      }
+    
+      nextStep();
+    };
+    
+  
+      
+
+    const handleChange = (e) => {
+      const { name, value } = e.target;
+
+      const lastSpaceIndex = name.lastIndexOf(" ");
+      let committeeName = name.slice(0, lastSpaceIndex).trim();
+      console.log("CommitteeName: ", committeeName)
+     
+      const pertinencyType = name.slice(lastSpaceIndex + 1).trim();
+
+
+      const updatedCommittee = {
+        ...countryData[committeeName],
+        [pertinencyType]: value.split(",").map(country => country.toUpperCase())
+      };
+    
+      setCountryData(prevStates => ({
+        ...prevStates,
+        [committeeName]: updatedCommittee
+      }));
+
+      const newComSize = {};
+      Object.keys(countryData).forEach(key => {
+        let size = 0;
+        const committee = countryData[key];
+
+        Object.keys(committee).forEach(pert => {
+          size += committee[pert].length;
+        });
+        newComSize[key] = size;
+      });
+    
+      setComSize(prevComSize => ({
+        ...prevComSize,
+        ...newComSize
+      }));
+            console.log("comSize: ", comSize)
+      
+
+
+      };
+
+    const handleHeight = (e) => {
+      let component = e.target;
+      if (component) {
+        component.style.height = 'auto'; 
