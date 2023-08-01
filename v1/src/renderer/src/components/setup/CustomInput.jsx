@@ -120,3 +120,64 @@ const CustomInput = () => {
       let component = e.target;
       if (component) {
         component.style.height = 'auto'; 
+        component.style.height = `${component.scrollHeight}px`; 
+      }
+    };
+   
+    
+
+  return (
+    <main>
+        <section className='border-2 border-allotrix-std rounded-md font-allotrix-font '>
+          <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+              <h3 className='flex items-center gap-1'>
+                Custom Input
+                <span className='text-2xl'>
+                  <IoHelpCircle />
+                </span>
+              </h3>
+          </nav>
+
+          {
+          committeeData.map((com, index) => (
+            <article className='border-2 rounded-md font-allotrix-font m-4' key={index}>
+              <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md  bg-[#242529] text-[white]'>
+
+                {/*Committee name */}
+                <h3 className='flex text-2xl items-center gap-1 text-bold'>
+                  {com.name}
+                </h3>
+                {/*Countries Count */}
+                <span className={comSize[com.name] > com.members ? 'text-allotrix-std' : 'text-[#fff]'}>
+                  Country Count: {comSize[com.name]}/{com.members}
+                </span>
+              </nav>
+              <div className='px-5 py-6 text-[#fff]'>
+
+                {/*most pertinent */}
+                <label className="block mb-4 ">
+                  <h3 className='flex  gap-2'>Most Pertinent:
+                    <span className='text-xl self-center'>
+                          <IoHelpCircle />
+                    </span>
+                  </h3>
+                  
+                  <textarea
+                    className='resize-none text-[#000] block w-full border border-gray-300 rounded-md p-2'
+                    rows="1"
+                    onChange={(e) => {
+                      handleChange(e);
+                      handleHeight(e)
+                    }}
+                    value={countryData[com.name]?.mostPertinent || ""}
+                    placeholder='countries separated by commas'
+                    name={com.name + " " + "mostPertinent"}
+                  ></textarea>
+                </label>
+
+
+                {/*moderately pertinent */}
+
+                <label className="block mb-4">
+                <h3 className='flex  gap-2'>Moderately Pertinent:
+                    <span className='text-xl self-center'>
