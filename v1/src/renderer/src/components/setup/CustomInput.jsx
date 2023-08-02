@@ -181,3 +181,65 @@ const CustomInput = () => {
                 <label className="block mb-4">
                 <h3 className='flex  gap-2'>Moderately Pertinent:
                     <span className='text-xl self-center'>
+                          <IoHelpCircle />
+                    </span>
+                  </h3>
+                  <textarea
+                    className='resize-none text-[#000] block w-full border border-gray-300 rounded-md p-2'
+                    rows="1"
+                    value={countryData[com.name]?.moderatelyPertinent || ""}
+
+                    onChange={(e) => {
+                      handleChange(e);
+                      handleHeight(e)
+                    }}            placeholder='countries separated by commas'
+                    name={com.name + " " + "moderatelyPertinent"}
+                  ></textarea>
+                </label>
+
+
+                {/*least pertinent */}
+
+                <label className="block mb-4">
+                <h3 className='flex  gap-2'>Least Pertinent:
+                    <span className='text-xl self-center'>
+                          <IoHelpCircle />
+                    </span>
+                  </h3>
+                  <textarea
+                    className='resize-none text-[#000] block w-full border border-gray-300 rounded-md p-2'
+                    rows="1"
+                    value={countryData[com.name]?.leastPertinent || ""}
+
+                    onChange={(e) => {
+                      handleChange(e);
+                      handleHeight(e)
+                    }}            placeholder='countries separated by commas'
+                    name={com.name + " " + "leastPertinent"}
+                  ></textarea>
+                </label>
+              </div>
+            </article>
+                  ))
+                }
+            <p className={ 'text-allotrix-std text-sm mt-1 ml-4'}>
+                            {errors.matrixError}
+                        </p>
+          
+        </section>
+        <div className='justify-end flex items-center gap-3 '>
+       
+                    <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                    <FaArrowLeft /> Prev
+                    </button>
+            
+                    <button onClick={handleNext } className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                    Next <FaArrowRight />
+                    </button>
+
+              </div>
+    </main>
+  )
+}
+
+export default CustomInput
