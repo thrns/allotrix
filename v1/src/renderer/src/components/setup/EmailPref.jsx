@@ -150,3 +150,54 @@ const EmailPref = () => {
             </section>
 
             <section className={`border-2 ${chosenEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} mt-12 rounded-md font-allotrix-font`}>
+
+                <nav className={`text-lg flex justify-between font-allotrix-font px-4 py-2 rounded-md bg-[#242529] text-[white]`}>
+                        <h3 className='flex items-center gap-1'>
+                            Your default email template for allotments
+                            <span className='text-2xl'>
+                                <IoHelpCircle />
+                            </span>
+                        </h3>
+                        <button onClick={togglePopup} className={`text-sm rounded-lg border ${chosenEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} bg-allotrix-setup p-2`}>
+                        {chosenEmailTemplate !== "" ? (templateNames[currentTemplateNameIndex] && templateNames[currentTemplateNameIndex].length > 25 ? templateNames[currentTemplateNameIndex].substring(0, 25) + "..." : templateNames[currentTemplateNameIndex]) : "Choose a template"}
+                        </button>
+                </nav>
+                <div className={`${popupVisible ? 'visible' : 'hidden'} flex flex-col justify-center align-center gap-2 p-4 text-[#fff]`}>
+                    
+                    <div className='flex gap-2 justify-center text-xl'>
+                        <button onClick={handleLeftButtonClick}><FaArrowLeft/></button>
+                        <h3>{templateNames[currentTemplateNameIndex]}</h3>
+                        <button onClick={handleRightButtonClick}><FaArrowRight/></button>
+                    </div>
+                    <iframe className='min-h-[25em] h-fit w-full bg-allotrix-bg' srcDoc={allotrixEmailTemplates[templateNames[currentTemplateNameIndex]]}/>
+                    <div className='flex justify-between align-center'>
+                        <h1>Choose a template</h1>
+                        <button onClick={handleChoice} className='text-sm rounded-lg border border-[green] bg-allotrix-setup p-2'>Choose</button>
+                    </div>
+                    
+                </div >
+                <p className={ 'text-allotrix-std text-sm mt-1 ml-4'}>
+                            {errors.templateError}
+                        </p>
+            </section>
+
+            <section>
+            <div className='justify-end flex items-center gap-3 '>
+       
+                <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                <FaArrowLeft /> Prev
+                </button>
+
+                <button onClick = {handleFormSubmit} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                Next <FaArrowRight />
+                </button>
+
+            </div>
+
+            </section>
+
+        </main>
+  )
+}
+
+export default EmailPref
