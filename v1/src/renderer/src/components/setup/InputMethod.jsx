@@ -11,3 +11,17 @@ const InputMethod = () => {
         <section className='border-2 border-allotrix-std rounded-md font-allotrix-font'>
         <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
                     <h3 className='flex items-center gap-1'>
+                        Choose Input Method
+                        <span className='text-2xl'>
+                            <IoHelpCircle />
+                        </span>
+                    </h3>
+                </nav>
+        <div className='px-5 py-6 flex flex-col gap-6'>
+            <button  onClick={nextStep} className='text-xl rounded-lg text-[white] border-2 border-allotrix-std bg-allotrix-setup p-3'>
+                Custom Input
+            </button>
+            <button className='text-xl rounded-lg border-2 text-[#090808] border-allotrix-std bg-allotrix-std p-3'>
+                AI Generate
+            </button>
+        </div>
