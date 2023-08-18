@@ -25,3 +25,16 @@ const InputMethod = () => {
                 AI Generate
             </button>
         </div>
+      </section>
+      <div className='justify-end flex items-center gap-3 '>
+       
+        <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+        <FaArrowLeft /> Prev
+        </button>
+
+      </div>
+    </main>
+  )
+}
+
+export default InputMethod;
