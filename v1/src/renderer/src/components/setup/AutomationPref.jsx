@@ -40,3 +40,24 @@ const AutomationPref = () => {
                     </h3>
                 </nav>
                 <div className='px-5 py-6'>
+                <article className='flex items-center gap-6 mt-2 text-[#fff] w-full'>
+                    <h1 className='text-xl'>
+                    When the preference of a delegate fails,  add them to:
+                    </h1>
+                    <select
+                        name='automationPreference'
+                        id="automationPreference"
+                        value={automationPreference}
+                        onChange={handleSelectChange}
+                        className='border-none text-[#000] w-full outline-none text-lg px-4 py-[10px] rounded-md'
+                    >
+                        <option value="WaitList">WaitList</option>
+                        <option value="Drop pertinency and allot in same committee">Drop pertinency and Allot In Same Committee</option>
+                        <option value="Retain pertinency and allot in another committee">Retain Pertinency and allot in another Committee</option>
+                    </select>
+                                
+                </article>
+                   
+                </div>
+            </section>
+            
