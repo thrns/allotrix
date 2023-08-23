@@ -39,3 +39,23 @@ const Sidebar = ({ openSidebar, setOpenSidebar }) => {
                     <h5 className={`text-lg ${openSidebar ? 'block' : 'hidden'} transition-all duration-300 ease-in-out whitespace-nowrap`}>
                         Committees
                     </h5>
+                </Link>
+                <Link to={'/reallotment'} className={`${openSidebar ? 'text-2xl' : 'text-3xl'} rounded-lg bg-[#313236] p-2 flex gap-2 items-center hover:bg-[#AA362F]`}>
+                    <FaArrowRotateRight />
+                    <h5 className={`text-lg ${openSidebar ? 'block' : 'hidden'} transition-all duration-300 ease-in-out whitespace-nowrap`}>
+                        Reallotment
+                    </h5>
+                </Link>
+                <hr className={`border border-[white] self-center my-2 ${openSidebar ? 'w-[93%]' : 'w-full'}`} />
+                <Link to={'/dashboard'} className={`${openSidebar ? 'text-2xl' : 'text-3xl'} rounded-lg bg-[#313236] p-2 flex gap-2 items-center hover:bg-[#AA362F]`}>
+                    <FaGear />
+                    <h5 className={`text-lg ${openSidebar ? 'block' : 'hidden'} transition-all duration-300 ease-in-out whitespace-nowrap`}>
+                        Settings
+                    </h5>
+                </Link>
+            </div>
+        </nav>
+    )
+}
+
+export default Sidebar;
