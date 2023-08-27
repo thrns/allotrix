@@ -1,0 +1,27 @@
+import React from 'react';
+import { IoIosWarning } from "react-icons/io";
+
+const Confirmation = ({ title, onYes, onNo }) => {
+  return (
+    <div className='w-[320px] bg-allotrix-bg rounded-2xl hover:cursor-pointer lg:w-[500px] border-[1px] flex flex-col items-center border-solid border-allotrix-std p-4'>
+        <aside className='flex gap-3 items-center'>
+            <div className='bg-allotrix-std text-allotrix-text text-5xl rounded-md'>
+                <IoIosWarning className='p-2' />
+            </div>
+            <h3 className='text-[#ffffff] font-allotrix-font-secondary text-lg text-left m-2'>
+                {title}
+            </h3>
+        </aside>
+        <article className='flex gap-4 items-center justify-end font-allotrix-font-secondary text-[white] w-full'>
+            <button onClick={onNo} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                No
+            </button>
+            <button onClick={onYes} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                Yes
+            </button>
+        </article>
+    </div>
+  )
+}
+
+export default Confirmation;
