@@ -28,3 +28,18 @@ const CommitteeMatrix = ({ openSidebar, setOpenSidebar }) => {
                         filteredCommittees.map((committee, index) => (
                             <MatrixCommitteeItem key={index} name={committee.committeeName} size={committee.leastPertinent.length + committee.moderatelyPertinent.length + committee.mostPertinent.length} />
                         ))
+                    }
+                    {
+                        filteredCommittees.length === 0 && (
+                        <h2 className='text-center text-[gray]'>
+                            Committees of name <strong>"{searchTerm}"</strong> not found
+                        </h2>
+                        )
+                    }
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default CommitteeMatrix;
