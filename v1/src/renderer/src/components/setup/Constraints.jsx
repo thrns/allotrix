@@ -53,3 +53,30 @@ const Constraints = () => {
                 <article className='flex items-center gap-6 mt-7 w-full'>
                     <h3 className='w-full text-xl text-[white]'>
                         Most Pertinent
+                    </h3>
+                    <h4 className='w-full text-xl text-[white]'>
+                        -&gt;
+                    </h4>
+                    <input name='mostPert' className='border-none w-full outline-none text-lg px-2 py-[8px] rounded-md'  onChange={handleChangeMostP} value={mostPert} placeholder={0} type="number" />
+                    <button className='text-2xl text-[white]'>
+                        <IoHelpCircle />
+                    </button>
+                </article>
+                <article className='flex items-center gap-6 mt-7 w-full'>
+                    <h3 className='w-full text-xl text-[white]'>
+                        Moderately Pertinent
+                    </h3>
+                    <h4 className='w-full text-xl text-[white]'>
+                        -&gt;
+                    </h4>
+                    <input name='modPert' className='border-none w-full outline-none text-lg px-2 py-[8px] rounded-md' onChange={handleChangeModP} value={modPert} placeholder={0} type="number" />
+                    <button className='text-2xl text-[white]'>
+                        <IoHelpCircle />
+                    </button>
+                </article>
+                <article className='flex items-center gap-6 mt-7 w-full'>
+                    <h3 className='w-full text-xl text-[white]'>
+                        Least Pertinent
+                    </h3>
+                    <h4 className='w-full text-xl text-[white]'>
+                        -&gt;
