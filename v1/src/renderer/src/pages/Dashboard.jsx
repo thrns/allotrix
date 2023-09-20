@@ -67,3 +67,37 @@ const Dashboard = () => {
             </h4>
             <a href="/" className='text-[20px] absolute top-3 right-3'>
               <RiShareBoxLine />
+            </a>
+          </article>
+        </div>
+        <div className='w-full gap-2 flex h-[60%]'>
+          <article className='p-4 rounded-xl bg-[#0B0B0B] border-[3px] border-[white] w-[50%] min-w-[439px] min-h-[262px]'>
+            <aside className='flex items-center justify-between'>
+              <h5 className='text-2xl'>
+                Console
+              </h5>
+              <button className='flex items-center gap-2 text-[#686565] border-2 border-[#686565] rounded-lg text-sm px-2 py-1'>
+                <FaArrowRotateRight />
+                Refresh
+              </button>
+            </aside>
+          </article>
+          <article className='px-4 py-2 rounded-xl bg-[#232323] border-[3px] border-[white] w-[50%] min-w-[439px] min-h-[262px]'>
+            <aside className='flex flex-col items-center gap-3 my-5'>
+              <img draggable={false} className='h-16 w-16' src={Automate} alt="logo" />
+              <h3 className='text-3xl font-extrabold'>
+                Automate
+              </h3>
+              <button className='border-2 border-[#EF4036] rounded-lg px-10 py-3 text-lg'>
+                Start Automation
+              </button>
+            </aside>
+            <div className='flex items-center justify-between w-full'>
+                <button className='flex items-center gap-2 text-[#686565] border-2 border-[#686565] rounded-lg text-sm px-2 py-1'>
+                  Email Automation: On
+                </button>
+                <button className='flex items-center gap-2 text-[#686565] border-2 border-[#686565] rounded-lg text-sm px-2 py-1'>
+                  Report 
+                  <RiShareBoxLine />
+                </button>
+              </div>
