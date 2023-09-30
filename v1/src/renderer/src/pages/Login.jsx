@@ -59,3 +59,24 @@ const Login = () => {
                                 <button onClick={(e) => {e.preventDefault();setShowPassword(!showPassword)}} className='text-2xl absolute top-1 right-2'>
                                     {
                                         showPassword ? <FaEyeSlash /> : <IoIosEye />
+                                    }
+                                </button>
+                            </div>
+                            <button onClick={handlePasswordReset} className='text-[gray] text-sm self-start hover:underline'>
+                                Forgot password?
+                            </button>
+                            <button type='submit' className='w-[300px] uppercase text-[white] font-allotrix-font-secondary bg-allotrix-std rounded-md py-1 px-4 mt-4'>
+                                Login
+                            </button>
+                        </form>
+                        <p className='font-allotrix-font-secondary text-sm'>
+                            Don't have an Allotrix account? <a href={'https://www.allotrix.com/signup'} target='blank' className='text-allotrix-std'>Sign up</a> now
+                        </p>
+                    </aside>
+                </div>
+            </motion.section>
+        </main>
+    )
+}
+
+export default Login;
