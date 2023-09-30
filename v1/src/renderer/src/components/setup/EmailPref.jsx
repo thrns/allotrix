@@ -48,3 +48,54 @@ const EmailPref = () => {
         fetchEmailTemplates();
       }, []);
       console.log(templateNames)
+      console.log("obj:", allotrixEmailTemplates)
+
+
+      
+      const handleLeftButtonClick = () => {
+        setCurrentTemplateNameIndex((prevIndex) => (prevIndex === 0 ? templateNames.length - 1 : prevIndex - 1));
+      };
+    
+      const handleRightButtonClick = () => {
+        setCurrentTemplateNameIndex((prevIndex) => (prevIndex === templateNames.length - 1 ? 0 : prevIndex + 1));
+      };
+
+      const handleChoice = ()=>{
+        setChosenEmailTemplate(allotrixEmailTemplates[templateNames[currentTemplateNameIndex]]);
+        togglePopup();
+      }
+    
+
+
+
+    const togglePopup = () => {
+        setPopupVisible(!popupVisible);
+    };
+
+    const handleFormSubmit = (e) => {      
+        e.preventDefault();
+       
+        if (!email) {
+        setErrors(prevErrors => ({ ...prevErrors, emailError: "Email cannot be empty" }));
+        return;
+        }
+        if (!email.includes("@")) {
+            setErrors(prevErrors => ({ ...prevErrors, emailError: "Enter a valid email" }));
+            return;
+        }
+        if (!emailSubject) {
+        setErrors(prevErrors => ({ ...prevErrors, subjectError: "Email subject cannot be empty" }));
+        return;
+        }
+        if (chosenEmailTemplate=='') {
+            setErrors(prevErrors => ({ ...prevErrors, templateError: "Choose an email template" }));
+            return;
+            }
+        nextStep();
+        };
+      
+
+      const handleEmailInput =(e)=>{
+        setEmail(e.target.value)
+
+      }
