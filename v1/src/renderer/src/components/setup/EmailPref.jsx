@@ -99,3 +99,54 @@ const EmailPref = () => {
         setEmail(e.target.value)
 
       }
+
+      const handleEmailSubjectInput =(e)=>{
+        setEmailSubject(e.target.value)
+      }
+
+  return (
+    <main>
+            <section className='border-2 border-allotrix-std rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                    <h3 className='flex items-center gap-1'>
+                        Official email for allotment updates
+                        <span className='text-2xl'>
+                            <IoHelpCircle />
+                        </span>
+                    </h3>
+                </nav>
+                <div className='px-5 py-6'>
+                    <article className='flex items-center gap-3'>
+                        <input  onChange={handleEmailInput} value={email} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="email" placeholder="Enter Email ID here" />
+                       
+                        
+                    </article>
+                    <p className={ 'text-allotrix-std text-sm mt-1'}>
+                        {errors.emailError}
+
+                    </p>
+                </div>
+            </section>
+            <section className='border-2 border-allotrix-std mt-12 rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                        <h3 className='flex items-center gap-1'>
+                            Email Subject for allotment email
+                            <span className='text-2xl'>
+                                <IoHelpCircle />
+                            </span>
+                        </h3>
+                    </nav>
+                    <div className='px-5 py-6'>
+                        <article className='flex items-center gap-3'>
+                            <input onChange={handleEmailSubjectInput} value={emailSubject} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="text" placeholder="Enter Allotment Subject" />
+                        
+                            
+                        </article>
+                        <p className={ 'text-allotrix-std text-sm mt-1'}>
+                            {errors.subjectError}
+                        </p>
+                    </div>
+
+            </section>
+
+            <section className={`border-2 ${chosenEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} mt-12 rounded-md font-allotrix-font`}>
