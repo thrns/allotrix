@@ -10,3 +10,16 @@ const Remember = () => {
     const { user, loading } = useContext(AuthContext);
 
     useEffect(() => {
+        if (loading) {
+            return;
+        }
+
+        if (user) {
+            console.log(user)
+
+            CheckMatrix(user).then((res)=>{
+
+                res === true ? navigate("/dashboard"): navigate("/setup")
+
+            }) 
+            
