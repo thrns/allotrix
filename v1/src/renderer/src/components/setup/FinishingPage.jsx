@@ -50,3 +50,29 @@ const FinishingPage = () => {
             } 
             catch (error) {
                 toast.custom((t) => (
+                    <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[350px] px-4 py-2 border border-allotrix-std rounded-md`}>
+                        <h3 className='font-bold font-allotrix-font-secondary text-allotrix-text text-lg'>
+                            Error!
+                        </h3>
+                        <p className='font-allotrix-font-secondary text-[gray] text-sm mt-1'>
+                            {error}
+                        </p>
+                    </div>
+                ));
+            } finally {
+                setUploading(false);
+                navigate("/dashboard")
+            }
+        };
+
+        finishSetup();
+    }, []);
+
+    return (
+        <>
+            {uploading && <Loader />}
+        </>
+    );
+};
+
+export default FinishingPage;
