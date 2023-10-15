@@ -23,3 +23,16 @@ const Remember = () => {
 
             }) 
             
+        } else {
+            navigate('/login');
+        }
+    }, [user, loading, navigate]);
+
+    if (loading) {
+        return <Loader />;
+    }
+
+    return null; 
+};
+
+export default Remember;
