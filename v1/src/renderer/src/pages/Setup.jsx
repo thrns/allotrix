@@ -24,3 +24,16 @@ const Setup = () => {
           </div>
 
           <p className='text-allotrix-text font-bold font-allotrix-font'>
+          {Math.floor(((currentStep+2) / components.length) * 100)}%
+          </p>
+        </aside>
+
+        {components[currentStep]} {/* Render current component */}
+
+      
+      </section>
+    </main>
+  )
+}
+
+export default Setup;
