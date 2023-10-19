@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&family=Poppins&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.modal-header {
+    display: flex;
+    font-weight: 600;
+    font-family: Poppins;
+    font-size: 4vh;;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-header h2 {
+    margin: 0;
+  }
+  
+  .close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+
+  
+  .modal-country-item {
+    height: 9.5vh;
+    position: relative;
+    border: 2px solid #ef4036;
+    background: #313236;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.countryName2 {
+    font-size: 2.9vh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 10px; /* Adjust this value to start the ellipsis further left */
+    padding-right: 10px; /* Adjust this value to your needs */
+}
