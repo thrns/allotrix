@@ -66,3 +66,71 @@ router.post('/get-com-data', async (req, res) => {
 router.post('/update-sheet', async (req, res) => {
   try {
     const result = await runWorker('./functions/sheets/UpdateCOMData.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/delete-data', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/sheets/DeleteData.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/sheet-ids', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/sheets/getSheetIds.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/create-new-sheet', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/sheets/CreateNewSheet.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/delete-sheet', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/sheets/DeleteSheet.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/send-email', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/emails/sendEmails.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+router.post('/get-all-sheets', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/sheets/getAllSheets.js', req.body);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error processing request:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+module.exports = router;
