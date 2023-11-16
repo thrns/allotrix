@@ -19,3 +19,24 @@ const Committee= ({ openSidebar, setOpenSidebar }) => {
             committee.committeeName.toLowerCase().includes(searchTerm.toLowerCase())
           )
         : committeeMatrix;
+
+  useEffect(() => {
+    setOpenSidebar(true);
+  }, [openSidebar]);
+
+  return (
+    <main className='bg-allotrix-setup font-allotrix-font min-h-[100vh] min-w-[667px] h-full w-full text-[white] overflow-y-scroll'>
+      <section className="py-20 w-full px-8 flex flex-col gap-4">
+        <div className='flex gap-2'>
+          <Link to={'/addnewcommittee'} className='bg-[#242529] rounded-md py-3 px-5 text-center text-xl w-[45%]'>
+            Add New committee
+          </Link>
+          <button onClick={() => setRemoveCommittee(true)} className='bg-[#242529] rounded-md py-3 px-5 text-xl w-[45%]'>
+            Remove a committee
+          </button>
+          <button onClick={() => setOpenSearchbar(true)} className='bg-[#F5493F] rounded-md py-3 px-5 text-3xl w-[10%] flex items-center justify-center'>
+            <IoSearch />
+          </button>
+        </div>
+        <div className={openSearchbar ? 'block' : 'hidden'}>
+          <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
