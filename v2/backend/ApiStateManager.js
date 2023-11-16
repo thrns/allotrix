@@ -64,3 +64,68 @@ const apis = [
   { name: 'API 54', client: getAuthClient3_12 },
   { name: 'API 55', client: getAuthClient3_13 },
   { name: 'API 56', client: getAuthClient3_14 },
+  { name: 'API 57', client: getAuthClient3_15 },
+  { name: 'API 58', client: getAuthClient3_16 },
+  { name: 'API 59', client: getAuthClient3_17 },
+  { name: 'API 60', client: getAuthClient3_18 },
+  { name: 'API 61', client: getAuthClient3_19 },
+  { name: 'API 62', client: getAuthClient3_20 },
+  { name: 'API 63', client: getAuthClient4_2 },
+  { name: 'API 64', client: getAuthClient4_3 },
+  { name: 'API 65', client: getAuthClient4_4 },
+  { name: 'API 66', client: getAuthClient4_5 },
+  { name: 'API 67', client: getAuthClient4_6 },
+  { name: 'API 68', client: getAuthClient4_7 },
+  { name: 'API 69', client: getAuthClient4_8 },
+  { name: 'API 70', client: getAuthClient4_9 },
+  { name: 'API 71', client: getAuthClient4_10 },
+  { name: 'API 72', client: getAuthClient4_11 },
+  { name: 'API 73', client: getAuthClient4_12 },
+  { name: 'API 74', client: getAuthClient4_13 },
+  { name: 'API 75', client: getAuthClient4_14 },
+  { name: 'API 76', client: getAuthClient4_15 },
+  { name: 'API 77', client: getAuthClient4_16 },
+  { name: 'API 78', client: getAuthClient4_17 },
+  { name: 'API 79', client: getAuthClient4_18 },
+  { name: 'API 80', client: getAuthClient4_19 },
+  { name: 'API 81', client: getAuthClient4_20 },
+  { name: 'API 82', client: getAuthClient5_2 },
+  { name: 'API 83', client: getAuthClient5_3 },
+  { name: 'API 84', client: getAuthClient5_4 },
+  { name: 'API 85', client: getAuthClient5_5 },
+  { name: 'API 86', client: getAuthClient5_6 },
+  { name: 'API 87', client: getAuthClient5_7 },
+  { name: 'API 88', client: getAuthClient5_8 },
+  { name: 'API 89', client: getAuthClient5_9 },
+  { name: 'API 90', client: getAuthClient5_10 },
+  { name: 'API 91', client: getAuthClient5_11 },
+  { name: 'API 92', client: getAuthClient5_12 },
+  { name: 'API 93', client: getAuthClient5_13 },
+  { name: 'API 94', client: getAuthClient5_14 },
+  { name: 'API 95', client: getAuthClient5_15 },
+  { name: 'API 96', client: getAuthClient5_16 },
+  { name: 'API 97', client: getAuthClient5_17 },
+  { name: 'API 98', client: getAuthClient5_18 },
+  { name: 'API 99', client: getAuthClient5_19 },
+  { name: 'API 100', client: getAuthClient5_20 }
+];
+
+
+function getRandomRange() {
+  const min = Math.floor(Math.random() * apis.length);
+  const max = Math.floor(Math.random() * (apis.length - min)) + min + 1;
+  return [min, max];
+}
+
+function assignApi() {
+  const [min, max] = getRandomRange();
+  const rangeApis = apis.slice(min, max);
+  const randomIndex = Math.floor(Math.random() * rangeApis.length);
+  const api = rangeApis[randomIndex];
+  console.log(`Assigned API: ${api.name} from range [${min + 1}, ${max}]`);
+  return api;
+}
+
+module.exports = {
+  assignApi
+};
