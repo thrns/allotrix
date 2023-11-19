@@ -40,3 +40,24 @@ const Committee= ({ openSidebar, setOpenSidebar }) => {
         </div>
         <div className={openSearchbar ? 'block' : 'hidden'}>
           <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        </div>
+        <div className="flex flex-col p-10 gap-4 bg-[#18191B] rounded-lg">
+          {
+            filteredCommittees.map((committee) => (
+              <CommitteeItem key={committee.committeeName} name={committee.committeeName} size={committee.leastPertinent.length + committee.moderatelyPertinent.length + committee.mostPertinent.length} removeCommittee={removeCommittee} />
+            ))
+          }
+          {
+            filteredCommittees.length === 0 && (
+              <h2 className='text-center text-[gray]'>
+                Committees of name <strong>"{searchTerm}"</strong> not found
+              </h2>
+            )
+          }
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default Committee;
