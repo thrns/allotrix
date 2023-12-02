@@ -25,3 +25,30 @@ async function DeleteData(data) {
         {
           deleteDimension: {
             range: {
+              sheetId: sheetId,
+              dimension: 'ROWS',
+              startIndex: rowIndex - 1,
+              endIndex: rowIndex,
+            },
+          },
+        },
+      ],
+    },
+  };
+
+  try {
+    const response = await sheets.spreadsheets.batchUpdate(request);
+    console.log(response.data);
+  } catch (error) {
+    console.error('Error deleting row: ', error);
+    throw error;
+  }
+}
+
+if (parentPort) {
+  DeleteData(workerData)
+    .then(result => parentPort.postMessage({ result }))
+    .catch(error => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = DeleteData;
+}
