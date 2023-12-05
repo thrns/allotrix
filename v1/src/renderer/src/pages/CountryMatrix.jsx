@@ -42,3 +42,24 @@ const CountryMatrix = ({ openSidebar, setOpenSidebar }) => {
         <div className="grid grid-cols-3 gap-4 p-10 rounded-lg bg-[#18191B]">
           {
             filteredCountries.map((country, index) => (
+              <div key={index} className="bg-[#232323] p-6 min-w-[190px] rounded-lg flex justify-center items-center border border-allotrix-std">
+                <span className="text-allotrix-text py-1 px-3 m-1 rounded font-bold">
+                  {country}
+                </span>
+              </div>
+            ))
+          }
+          {
+            filteredCountries.length === 0 && (
+              <h2 className='text-center text-[gray]'>
+                Countries of name <strong>"{searchTerm}"</strong> not found
+              </h2>
+            )
+          }
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default CountryMatrix;
