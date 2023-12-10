@@ -32,3 +32,38 @@ const Dashboard = () => {
               <img draggable={false} className='max-h-full max-w-full' src={Alloted} alt="people" />
             </aside>
             <h5 className='text-[16px]'>
+              Alloted Participants
+            </h5>
+            <h4 className='text-[#6D6969] text-[20px]'>
+              100
+            </h4>
+            <a href="/" className='text-[20px] absolute top-3 right-3'>
+              <RiShareBoxLine />
+            </a>
+          </article>
+          <article className='relative py-4 px-3 rounded-xl bg-[#232323] border-[3px] border-[#EF4036] w-[25%] min-w-[216px] min-h-[158px]'>
+            <aside className='h-16 w-16'>
+              <img draggable={false} className='max-h-full max-w-full' src={Waitlist} alt="people" />
+            </aside>
+            <h5 className='text-[16px]'>
+              Waitlisted
+            </h5>
+            <h4 className='text-[#6D6969] text-[20px]'>
+              0
+            </h4>
+            <a href="/" className='text-[20px] absolute top-3 right-3'>
+              <RiShareBoxLine />
+            </a>
+          </article>
+          <article className='relative py-4 px-3 rounded-xl bg-[#232323] border-[3px] border-[#EF4036] w-[25%] min-w-[216px] min-h-[158px]'>
+            <aside className='h-16 w-16'>
+              <img draggable={false} className='max-h-full max-w-full' src={ComSvg} alt="people" />
+            </aside>
+            <h5 className='text-[16px]'>
+              Committees
+            </h5>
+            <h4 className='text-[#6D6969] text-[20px]'>
+              6
+            </h4>
+            <a href="/" className='text-[20px] absolute top-3 right-3'>
+              <RiShareBoxLine />
