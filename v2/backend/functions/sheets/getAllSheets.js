@@ -24,3 +24,29 @@ async function fetchData(sheets, spreadsheetId) {
       spreadsheetId,
     });
 
+    // Extract sheet names
+    const sheetNames = sheetInfo.data.sheets.map(sheet => sheet.properties.title);
+
+    // Create ranges array for all sheets
+    const ranges = sheetNames.map(sheetName => `${sheetName}!A:AZ`);
+
+    const result = await sheets.spreadsheets.values.batchGet({
+      spreadsheetId,
+      ranges,
+    });
+
+    console.log(`${result.data.valueRanges.length} ranges retrieved.`);
+    return result.data.valueRanges;
+  } catch (error) {
+    console.error('Error fetching sheet data:', error);
+    throw error;
+  }
+}
+
+if (parentPort) {
+  getAllSheets(workerData)
+    .then(result => parentPort.postMessage({ result }))
+    .catch(error => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = getAllSheets;
+}
