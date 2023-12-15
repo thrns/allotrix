@@ -101,3 +101,37 @@ const Dashboard = () => {
                   <RiShareBoxLine />
                 </button>
               </div>
+          </article>
+        </div>
+        <div className='w-full flex gap-2 h-[20%]'>
+          <article className='p-4 rounded-xl bg-[#232323] border-[3px] border-[#EF4036] w-[28%] min-w-[244px] min-h-[158px] flex flex-col items-start'>
+            <h5 className='text-2xl'>
+              Audit Log
+            </h5>
+            <button className='border-2 border-[#EF4036] rounded-lg px-10 py-3 self-center mt-5 text-lg'>
+              View
+            </button>
+          </article>
+          <article className='p-4 rounded-xl bg-[#232323] border-[3px] border-[#EF4036] w-[28%] min-w-[244px] min-h-[158px] flex flex-col items-start'>
+            <h5 className='text-2xl'>
+              Email Status
+            </h5>
+            <button className='border-2 border-[#EF4036] rounded-lg px-10 py-3 self-center mt-5 text-lg'>
+              View
+            </button>
+          </article>
+          <article className= 'py-4 px-3 rounded-xl bg-[#232323] border-[3px] border-[#EF4036] w-[44%] min-w-[382px] min-h-[158px] flex flex-col items-start'>
+            <h5 className='text-2xl'>
+              Verify Allotments
+            </h5>
+            <button className='border-2 border-[#EF4036] rounded-lg px-10 py-3 self-center mt-5 text-lg'>
+              View
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+export default Dashboard;
