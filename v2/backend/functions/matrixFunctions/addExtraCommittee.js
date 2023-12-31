@@ -66,3 +66,70 @@ async function addExtraCommittee(req) {
           };
 
           try {
+            await sheets.spreadsheets.batchUpdate(addSheetRequest);
+          } catch (error) {
+            console.error(`Error adding sheet: ${error.message}`);
+            throw new Error(`Failed to add sheet ${committee}`);
+          }
+        }
+
+        // Find the maximum length among the three lists to ensure all rows are populated
+        const maxLength = Math.max(
+          details.mostPertinent.length,
+          details.moderatelyPertinent.length,
+          details.leastPertinent.length
+        );
+
+        const values = [['mostPertinent', 'moderatelyPertinent', 'leastPertinent']]; // Headers
+
+        // Loop through and populate all rows
+        for (let i = 0; i < maxLength; i++) {
+          values.push([
+            details.mostPertinent[i] || '', // Place the country or an empty string
+            details.moderatelyPertinent[i] || '',
+            details.leastPertinent[i] || ''
+          ]);
+        }
+
+        const updateRequest = {
+          spreadsheetId,
+          range: `${committee}!A1:C${values.length}`, // Adjusting range based on values length
+          valueInputOption: 'RAW',
+          resource: {
+            values,
+          },
+        };
+
+        try {
+          await sheets.spreadsheets.values.update(updateRequest);
+        } catch (error) {
+          console.error(`Error updating sheet ${committee}: ${error.message}`);
+          throw new Error(`Failed to update sheet ${committee}`);
+        }
+      } catch (error) {
+        console.error(`Error processing committee ${committee}: ${error.message}`);
+        throw error;
+      }
+    };
+
+    // Loop through committees and add them to the matrix and allotment sheets
+    for (const [committee, details] of Object.entries(data)) {
+      await updateSheet(matrixSpreadsheetId, committee, details);
+      await updateSheet(allotmentSpreadsheetId, committee, details);
+    }
+
+    return true;
+
+  } catch (error) {
+    console.error(`Error in addExtraCommittee: ${error.message}`);
+    throw new Error('An error occurred while processing the committee data.');
+  }
+}
+
+if (parentPort) {
+  addExtraCommittee(workerData)
+    .then((result) => parentPort.postMessage({ result }))
+    .catch((error) => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = addExtraCommittee;
+}
