@@ -44,3 +44,49 @@ async function addMatrixCountries(req) {
 
     // Extract existing data and append new countries without duplicates
     rows.forEach((row) => {
+      const [mostPertinentItem, moderatelyPertinentItem, leastPertinentItem] = row;
+      if (mostPertinentItem) mostPertinentCol.push(mostPertinentItem);
+      if (moderatelyPertinentItem) modPertinentCol.push(moderatelyPertinentItem);
+      if (leastPertinentItem) leastPertinentCol.push(leastPertinentItem);
+    });
+
+    // Combine new and existing countries, and remove duplicates
+    mostPertinentCol = [...new Set([...mostPertinentCol, ...mostPertinent])];
+    modPertinentCol = [...new Set([...modPertinentCol, ...moderatelyPertinent])];
+    leastPertinentCol = [...new Set([...leastPertinentCol, ...leastPertinent])];
+
+    // Create rows with the updated country lists
+    const maxLength = Math.max(mostPertinentCol.length, modPertinentCol.length, leastPertinentCol.length);
+    const updatedRows = [];
+    for (let i = 0; i < maxLength; i++) {
+      updatedRows.push([
+        mostPertinentCol[i] || '',
+        modPertinentCol[i] || '',
+        leastPertinentCol[i] || '',
+      ]);
+    }
+
+    // Update the sheet with the new countries
+    await sheets.spreadsheets.values.update({
+      spreadsheetId,
+      range: `${committeeName}!A2:C`,
+      valueInputOption: 'RAW',
+      resource: {
+        values: updatedRows,
+      },
+    });
+
+    return { success: true, message: `Countries added successfully to ${committeeName}` };
+  } catch (error) {
+    console.error('Error adding countries to Google Sheet:', error);
+    throw error;
+  }
+}
+
+if (parentPort) {
+  addMatrixCountries(workerData)
+    .then((result) => parentPort.postMessage({ result }))
+    .catch((error) => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = addMatrixCountries;
+}
