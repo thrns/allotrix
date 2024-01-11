@@ -26,3 +26,16 @@ const Reallotment = () => {
                         ))
                     }
                     {
+                        filteredCommittees.length === 0 && (
+                        <h2 className='text-center text-[gray]'>
+                            Committees of name <strong>"{searchTerm}"</strong> not found
+                        </h2>
+                        )
+                    }
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default Reallotment;
