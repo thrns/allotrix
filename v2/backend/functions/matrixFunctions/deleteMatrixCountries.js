@@ -57,3 +57,62 @@ async function deleteMatrixCountries(req) {
 
       // Filter out countries in each pertinency column
       if (mostPertinent && !countries.includes(mostPertinent)) {
+        mostPertinentCol.push(mostPertinent);
+      }
+      if (moderatelyPertinent && !countries.includes(moderatelyPertinent)) {
+        modPertinentCol.push(moderatelyPertinent);
+      }
+      if (leastPertinent && !countries.includes(leastPertinent)) {
+        leastPertinentCol.push(leastPertinent);
+      }
+    }
+
+    // Ensure that we have consistent rows after filtering
+    const maxLength = Math.max(
+      mostPertinentCol.length,
+      modPertinentCol.length,
+      leastPertinentCol.length
+    );
+
+    // Prepare the data for update in a consistent format
+    const updatedData = [];
+    for (let i = 0; i < maxLength; i++) {
+      updatedData.push([
+        mostPertinentCol[i] || '',
+        modPertinentCol[i] || '',
+        leastPertinentCol[i] || '',
+      ]);
+    }
+
+    // Clear existing rows first, to avoid leftover data
+    await sheets.spreadsheets.values.clear({
+      spreadsheetId,
+      range: `${committeeName}!A2:C`,
+    });
+
+    // Update the sheet with the shifted-up rows (after clearing)
+    if (updatedData.length > 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: `${committeeName}!A2:C`,
+        valueInputOption: 'RAW',
+        resource: {
+          values: updatedData,
+        },
+      });
+    }
+
+    return { success: true, message: `Countries deleted successfully from ${committeeName}` };
+  } catch (error) {
+    console.error('Error deleting countries from Google Sheet:', error);
+    throw error;
+  }
+}
+
+if (parentPort) {
+  deleteMatrixCountries(workerData)
+    .then((result) => parentPort.postMessage({ result }))
+    .catch((error) => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = deleteMatrixCountries;
+}
