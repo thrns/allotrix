@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&family=Poppins&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.committeeText {
+    font-family: Poppins;
+    font-weight: 400;
+}
+
+.committeeSize {
+    font-family: Poppins; 
+    color: #6D696969 !important;
+    font-weight: 400;
+    font-family: Poppins;
+    font-size: 1.5vw !important;
+}

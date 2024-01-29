@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&family=Poppins&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.email {
+    overflow-wrap: break-word; 
+}
+.name {
+    overflow-wrap: break-word;
+    margin-left: 30px;
+}
+
+.font {
+    font-family: Poppins;
+    color: #ffffff;
+    font-weight: 400;
+    font-size: 2.9vh;
+}
+
+.mainContainer {
+    height: 15vh;
+    margin-left: -40px;
+    padding-left: 40px;
+    border-radius: 12px;
+} 
+
+.mainContainerFont{
+    color: #ffffff;
+    font-family: Poppins;
+    font-weight: 400;
+    font-size: 2.8vh;
+}
+
+.dropdown {
+    border-radius: 12px;
+    border: 2px solid #ef4036;
+    height: 9.0vh;
+    padding: 20px 9.9px; 
+ }
+  
+.text {
+    margin-right: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  
+  .modal {
+    background-color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    max-width: 80%;
+  }
+  
