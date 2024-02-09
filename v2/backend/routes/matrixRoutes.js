@@ -53,3 +53,58 @@ matrixRouter.post('/deleteCommittee', async (req, res) => {
     console.error('Error in allotment email route:', error);
     res.status(500).send('Error processing request');
   }
+});
+
+matrixRouter.post('/getMatrixSheetIds', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/matrixFunctions/getMatrixSheetIds.js', req.body);
+    console.log(`Job completed with result:`, result);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error in allotment email route:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+matrixRouter.post('/deleteMatrixCountries', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/matrixFunctions/deleteMatrixCountries.js', req.body);
+    console.log(`Job completed with result:`, result);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error in allotment email route:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+matrixRouter.post('/addNewMatrixCountries', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/matrixFunctions/addNewMatrixCountries.js', req.body);
+    console.log(`Job completed with result:`, result);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error in allotment email route:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+
+matrixRouter.post('/addExtraCommittee', async (req, res) => {
+  try {
+    const result = await runWorker('./functions/matrixFunctions/addExtraCommittee.js', req.body);
+    console.log(`Job completed with result:`, result);
+    res.status(200).send(result);
+  } catch (error) {
+    console.error('Error in allotment email route:', error);
+    res.status(500).send('Error processing request');
+  }
+});
+
+
+
+
+
+
+
+
+module.exports = matrixRouter;
