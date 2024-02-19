@@ -41,3 +41,47 @@ const cloudflareEmails = [
     //   'MuBot@allotrix.com',
     //   'NuBot@allotrix.com',
     //   'XiBot@allotrix.com',
+    //   'OmicronBot@allotrix.com',
+    //   'PiBot@allotrix.com',
+    //   'RhoBot@allotrix.com',
+    //   'SigmaBot@allotrix.com',
+    //   'TauBot@allotrix.com',
+    //   'UpsilonBot@allotrix.com',
+    //   'PhiBot@allotrix.com',
+    //   'ChiBot@allotrix.com',
+    //   'PsiBot@allotrix.com',
+    //   'OmegaBot@allotrix.com',
+    //   'AstroBot@allotrix.com',
+    //   'ByteBot@allotrix.com',
+    //   'CodeBot@allotrix.com',
+    //   'DataBot@allotrix.com',
+    //   'EchoBot@allotrix.com',
+    //   'FluxBot@allotrix.com',
+    //   'GigaBot@allotrix.com',
+    //   'HoloBot@allotrix.com',
+    //   'IntelBot@allotrix.com',
+    //   'JunoBot@allotrix.com',
+    //   'KiloBot@allotrix.com',
+    //   'LogicBot@allotrix.com',
+    //   'MicroBot@allotrix.com',
+    //   'NanoBot@allotrix.com',
+    //   'PixelBot@allotrix.com',
+    //   'QuantumBot@allotrix.com',
+    //   'RoboBot@allotrix.com',
+    //   'SynthBot@allotrix.com',
+    //   'TurboBot@allotrix.com',
+    //   'UltraBot@allotrix.com',
+    //   'VectorBot@allotrix.com',
+    //   'WebBot@allotrix.com',
+    //   'XenonBot@allotrix.com',
+    //   'YieldBot@allotrix.com',
+    //   'ZenithBot@allotrix.com'
+    // ]; //there are 50 emails
+    
+
+    function getRandomEmail() {
+      const randomIndex = Math.floor(Math.random() * cloudflareEmails.length);
+      return cloudflareEmails[randomIndex];
+  }
+  
+  module.exports = {getRandomEmail}
