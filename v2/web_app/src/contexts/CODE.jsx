@@ -483,3 +483,487 @@ const App = () => {
                     type="text"
                     placeholder="e.g., bold"
                     onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        fontWeight: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Color:
+                  <input
+                    type="color"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        color: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Text Align:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        textAlign: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                    <option value="justify">Justify</option>
+                  </select>
+                </label>
+                <label>
+                  Margin:
+                  <input
+                    type="text"
+                    placeholder="e.g., 10px 0"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        margin: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Padding:
+                  <input
+                    type="text"
+                    placeholder="e.g., 5px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        padding: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Border:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1px solid #ddd"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        border: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Border Radius:
+                  <input
+                    type="text"
+                    placeholder="e.g., 12px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        borderRadius: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Background Color:
+                  <input
+                    type="color"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        backgroundColor: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Line Height:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1.5"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        lineHeight: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Letter Spacing:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        letterSpacing: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Width:
+                  <input
+                    type="text"
+                    placeholder="e.g., 100%"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        width: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+              </>
+            ) : selectedComponentIndex !== null ? (
+              <>
+                {/*THIS IS FOR COMPONENTS */}
+
+                <label>
+                  Display:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        display: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="block">Block</option>
+                    <option value="inline">Inline</option>
+                    <option value="inline-block">Inline-Block</option>
+                    <option value="flex">Flex</option>
+                    <option value="grid">Grid</option>
+                  </select>
+                </label>
+                <label>
+                  Align Items:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        alignItems: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="stretch">Stretch</option>
+                    <option value="center">Center</option>
+                    <option value="flex-start">Flex-Start</option>
+                    <option value="flex-end">Flex-End</option>
+                    <option value="baseline">Baseline</option>
+                  </select>
+                </label>
+                <label>
+                  Justify Content:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        justifyContent: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="flex-start">Flex-Start</option>
+                    <option value="center">Center</option>
+                    <option value="flex-end">Flex-End</option>
+                    <option value="space-between">Space-Between</option>
+                    <option value="space-around">Space-Around</option>
+                    <option value="space-evenly">Space-Evenly</option>
+                  </select>
+                </label>
+                <label>
+                  Align Self:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        alignSelf: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="auto">Auto</option>
+                    <option value="flex-start">Flex-Start</option>
+                    <option value="center">Center</option>
+                    <option value="flex-end">Flex-End</option>
+                    <option value="baseline">Baseline</option>
+                    <option value="stretch">Stretch</option>
+                  </select>
+                </label>
+                <label>
+                  Font Family:
+                  <input
+                    type="text"
+                    placeholder="e.g., Arial, sans-serif"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        fontFamily: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Font Size:
+                  <input
+                    type="number"
+                    placeholder="e.g., 24"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        fontSize: `${e.target.value}px`,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Font Weight:
+                  <input
+                    type="text"
+                    placeholder="e.g., bold"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        fontWeight: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Color:
+                  <input
+                    type="color"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        color: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Text Align:
+                  <select
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        textAlign: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                    <option value="justify">Justify</option>
+                  </select>
+                </label>
+                <label>
+                  Margin:
+                  <input
+                    type="text"
+                    placeholder="e.g., 10px 0"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        margin: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Padding:
+                  <input
+                    type="text"
+                    placeholder="e.g., 5px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        padding: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Border:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1px solid #ddd"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        border: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Border Radius:
+                  <input
+                    type="text"
+                    placeholder="e.g., 12px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        borderRadius: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Background Color:
+                  <input
+                    type="color"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        backgroundColor: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Line Height:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1.5"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        lineHeight: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Letter Spacing:
+                  <input
+                    type="text"
+                    placeholder="e.g., 1px"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        letterSpacing: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Width:
+                  <input
+                    type="text"
+                    placeholder="e.g., 100%"
+                    onChange={(e) =>
+                      updateComponentStyle(selectedComponentIndex, {
+                        width: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+              </>
+            ) : (
+              <div>Please select a component to style.</div>
+            )}
+          </div>
+        );
+      case "actions":
+        return (
+          <div>
+            {selectedComponentType === componentTypes.BUTTON ||
+            selectedComponentType === componentTypes.IMAGE ||
+            selectedComponentType === componentTypes.AVATAR ? (
+              <div>
+                <label>
+                  Href:
+                  <input
+                    type="text"
+                    placeholder="Enter URL"
+                    value={components[selectedComponentIndex]?.href}
+                    onChange={(e) =>
+                      updateComponentHref(
+                        selectedComponentIndex,
+                        e.target.value,
+                      )
+                    }
+                  />
+                </label>
+              </div>
+            ) : null}
+            <button onClick={downloadHtmlFile}>Download HTML</button>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+  useEffect(() => {
+    console.log("updateHtmlContent", updateHtmlContent);
+    if (iframeRef.current) {
+      const iframeDocument = iframeRef.current.contentDocument;
+      console.log("iframeDocument", iframeDocument); // Check if document is obtained
+      if (iframeDocument) {
+        const contentDiv = iframeDocument.querySelector("#content");
+        console.log("contentDiv", contentDiv); // Check if contentDiv is found
+        if (contentDiv) {
+          contentDiv.childNodes.forEach((node, index) => {
+            console.log("Node", node); // Check each node
+            updateComponentHref(index, node);
+            node.classList.remove("highlight");
+            if (index === selectedComponentIndex) {
+              node.classList.add("highlight");
+            }
+          });
+        }
+      }
+    }
+  }, [selectedComponentIndex]);
+
+  return (
+    <div className="App">
+      <div className="sidebar">
+        <div className="tabs">
+          <button onClick={() => setActiveTab("components")}>Components</button>
+          <button onClick={() => setActiveTab("style")}>Style</button>
+          <button onClick={() => setActiveTab("actions")}>Actions</button>
+        </div>
+        {renderTabContent()}
+      </div>
+      <div
+        className="builder"
+        onClick={(e) => {
+          e.stopPropagation(); // Prevent event from bubbling to parent
+          setSelectedComponentIndex(null); // Deselect any selected component
+        }}
+      >
+        {components.map((component, index) => (
+          <div
+            key={index}
+            className="component"
+            onClick={(e) => {
+              e.stopPropagation(); // Prevent event from bubbling to parent
+              setSelectedComponentIndex(index); // Select the component
+              setSelectedComponentType(component.type);
+            }}
+          >
+            <label>{component.type}</label>
+            {component.type === componentTypes.IMAGE ||
+            component.type === componentTypes.AVATAR ? (
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleFileChange(index, e.target.files[0])}
+              />
+            ) : component.type === componentTypes.DIVIDER ? (
+              <span>Divider</span>
+            ) : component.type === componentTypes.SPACER ? (
+              <input
+                type="text"
+                placeholder="Height (e.g., 20px)"
+                value={component.content}
+                onChange={(e) => updateComponent(index, e.target.value)}
+              />
+            ) : (
+              <input
+                type="text"
+                value={component.content}
+                onChange={(e) => updateComponent(index, e.target.value)}
+              />
+            )}
+            <button onClick={() => removeComponent(index)}>Remove</button>
+          </div>
+        ))}
+      </div>
+      <div className="preview" onClick={(e) => e.stopPropagation()}>
+        <iframe
+          ref={iframeRef}
+          title="Email Preview"
+          style={{ width: "100%", height: "500px", border: "1px solid black" }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default App;
+
+
+
