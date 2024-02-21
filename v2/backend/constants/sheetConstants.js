@@ -25,3 +25,30 @@ const waitlistColumnNames = [
       'EMAIL ACTIONS'
   
   
+    ];
+  
+   const doubleDelegationCommitteeColumnNames = [
+      'DELEGATE 1',
+      'DELEGATE 2',
+      'EMAIL - DELEGATE 1',
+      'EMAIL - DELEGATE 2',
+      'PHONE - DELEGATE 1',
+      'PHONE - DELEGATE 2',
+      'MUN RANK',
+      'COMMITTEE',
+      'COUNTRY',
+      'CATEGORY',
+      'ALLOTMENT REASON',
+      'EMAIL TIMESTAMP',
+      'EMAIL STATUS',
+      'EMAIL ACTIONS'
+  
+    ];
+    const pageList = ["DUP_CHK", "WAITLIST" ]
+  
+    module.exports = {
+      waitlistColumnNames,
+      committeeColumnNames,
+      doubleDelegationCommitteeColumnNames,
+      pageList
+    }
