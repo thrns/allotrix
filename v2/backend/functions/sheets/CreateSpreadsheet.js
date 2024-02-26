@@ -144,3 +144,149 @@ async function renameFirstPage(sheets, sheetIds, sheetNames, spreadsheetId) {
 
     const response = await sheets.spreadsheets.batchUpdate(renameRequest);
     console.log("Batch Update Response:", response.data);
+    console.log(`Sheet with ID '${sheetIds[0]}' renamed to 'OG'.`);
+  } catch (error) {
+    console.error(
+      "Error renaming the sheet:",
+      error.response ? error.response.data : error.message
+    );
+  }
+}
+
+//CREATE NEW PAGES IN SHEETS
+async function createNewPages(sheets, pageList, spreadsheetId) {
+  const PageLen = pageList.length;
+  for (let i = 0; i < PageLen; i++) {
+    const sheetTitle = pageList[i];
+    const request = {
+      spreadsheetId: spreadsheetId,
+      resource: {
+        requests: [
+          {
+            addSheet: {
+              properties: {
+                title: sheetTitle,
+              },
+            },
+          },
+        ],
+      },
+    };
+    await sheets.spreadsheets.batchUpdate(request);
+    console.log(`Sheet '${sheetTitle}' created.`);
+  }
+}
+
+//SET HEADERS FOR EACH PAGE (OG ---> COM pages)
+async function setHeaders(sheets, newSheetIds, newSheetNames, spreadsheetId) {
+  console.log(newSheetNames.length);
+  for (let i = 0; i < newSheetNames.length; i++) {
+    const sheetName = newSheetNames[i];
+    const sheetId = newSheetIds[i];
+
+    if (sheetName.toLowerCase() === "og") {
+      continue;
+    } else if (sheetName.toLowerCase() === "dup_chk") {
+      const firstRowData = await getFirstSheetRowData(sheets, spreadsheetId);
+      const rowDataList = firstRowData[0];
+      //modRowDataList is separate objects of each column
+      const modRowDataList = rowDataList.map((column) => ({
+        userEnteredValue: { stringValue: column },
+      }));
+
+      const headerRequest = {
+        spreadsheetId: spreadsheetId,
+        resource: {
+          requests: [
+            {
+              updateCells: {
+                range: {
+                  sheetId: sheetId,
+                  startRowIndex: 0,
+                  startColumnIndex: 0,
+                },
+                rows: [
+                  {
+                    values: modRowDataList,
+                  },
+                ],
+                fields: "userEnteredValue",
+              },
+            },
+          ],
+        },
+      };
+      await sheets.spreadsheets.batchUpdate(headerRequest);
+      console.log(`Sheet values for '${newSheetNames[i]}' is updated.`);
+    } else if (sheetName.toLowerCase() === "waitlist") {
+      const headerValues = waitlistColumnNames.map((name) => ({
+        userEnteredValue: { stringValue: name },
+      }));
+      const headerRequest = {
+        spreadsheetId: spreadsheetId,
+        resource: {
+          requests: [
+            {
+              updateCells: {
+                range: {
+                  sheetId: sheetId,
+                  startRowIndex: 0,
+                  startColumnIndex: 0,
+                },
+                rows: [
+                  {
+                    values: headerValues,
+                  },
+                ],
+                fields: "userEnteredValue",
+              },
+            },
+          ],
+        },
+      };
+      await sheets.spreadsheets.batchUpdate(headerRequest);
+    } else {
+      const doubleDelegation = newSheetNames[i]
+        .toLowerCase()
+        .includes("double delegation");
+      const headerValues = doubleDelegation
+        ? doubleDelegationCommitteeColumnNames
+        : committeeColumnNames;
+      const headerValuesOBJ = headerValues.map((name) => ({
+        userEnteredValue: { stringValue: name },
+      }));
+      const headerRequest = {
+        spreadsheetId: spreadsheetId,
+        resource: {
+          requests: [
+            {
+              updateCells: {
+                range: {
+                  sheetId: sheetId,
+                  startRowIndex: 0,
+                  startColumnIndex: 0,
+                },
+                rows: [
+                  {
+                    values: headerValuesOBJ,
+                  },
+                ],
+                fields: "userEnteredValue",
+              },
+            },
+          ],
+        },
+      };
+      await sheets.spreadsheets.batchUpdate(headerRequest);
+      console.log(`Sheet values for '${newSheetNames[i]}' is updated.`);
+    }
+  }
+}
+
+if (parentPort) {
+  CreateSpreadSheet(workerData)
+    .then(result => parentPort.postMessage({ result }))
+    .catch(error => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = CreateSpreadSheet;
+}
