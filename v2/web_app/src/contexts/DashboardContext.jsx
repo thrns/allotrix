@@ -169,3 +169,173 @@ const DashboardState = ({ children }) => {
           );
 
           for (const j in data) {
+            //index is a string
+            if (
+              data[j][0].toLowerCase() === allotment[0][0].toLowerCase() &&
+              data[j][1].toLowerCase() === allotment[0][1].toLowerCase() &&
+              data[j][2].toLowerCase() === allotment[0][2].toLowerCase()
+            ) {
+              //finding the index of allotement
+              //resetting normalized data
+              const d1 = data.slice(0, Number(j));
+              const d2 = data.slice(Number(j) + 1, data.length);
+              data = d1.concat(d2);
+
+              //resetting all_data
+              let countries = all_data["allotmentMatrix"][allotment[0][0]][allotment[0][1]];
+              if (countries.length !== 1) {
+                const index = countries.indexOf(allotment[0][2]);
+                const c1 = countries.slice(0, index);
+                const c2 = countries.slice(index + 1, countries.length);
+                countries = c1.concat(c2);
+                all_data["allotmentMatrix"][allotment[0][0]][allotment[0][1]] = countries;
+              } else {
+                delete all_data["allotmentMatrix"][allotment[0][0]][allotment[0][1]];
+              }
+
+              break;
+            }
+          }
+          const out = await output_maker(new_rows[i], head, allotment);
+          
+
+          await delay(2000);
+
+          // Check if alloting is still true before updating sheets
+          const isAlloting = localStorage.getItem("alloting");
+
+          if (isAlloting === "false") {
+            return;
+          }
+
+          // Add to dup sheet
+          await axios
+            .post(`${import.meta.env.VITE_BACKEND_APIS}/api/sheets/update-sheet`, {
+              sheet: sheetID,
+              comName: "DUP_CHK",
+              comIndex: storedData.dup_chkSheetSize + 1,
+              comData: new_rows[i],
+            })
+            .then((response) => {
+              console.log("pasting to dup_chk")
+              if (storedData.dup_chkSheetSize) {
+                storedData.dup_chkSheetSize += 1;
+                console.log("pasted to dup_chk")
+                console.log("response", response)
+
+              }
+            })
+            .catch((error) => {
+              console.error("Error posting to DUP_CHK sheet:", error);
+            });
+
+          // Add to com sheet
+          const checkComName = out[1].toLowerCase() === "waitlist" ? "WAITLIST" : out[1];
+          console.log("out[0]", out[0])
+          
+          if (checkComName === "WAITLIST") {
+            setCubeAnimation("/ANGRY.webm");
+          } else {
+            setCubeAnimation("/YAY.webm");
+          }
+
+          await axios
+            .post(`${import.meta.env.VITE_BACKEND_APIS}/api/sheets/update-sheet`, {
+              sheet: sheetID,
+              comName: checkComName,
+              comIndex:
+                checkComName === "WAITLIST"
+                  ? storedData.waitlistSize + 1
+                  : storedData.committeeSizes[out[1]] + 1,
+              comData:
+                automaticEmails && checkComName !== "WAITLIST"
+                  ? [...out[0], new Date().toISOString(), "Sent"]
+                  : [...out[0]]
+            })
+            .then(async (response) => {
+              if (out[1].toLowerCase() !== "waitlist") {
+                await deleteCountryAllotment(
+                  out[1],
+                  out[0][out[0].length - 2],
+                  out[0][out[0].length - 3]
+                );
+
+                console.log(
+                  "Country Deleted:",
+                  out[1],
+                  out[0][out[0].length - 2],
+                  out[0][out[0].length - 3]
+                );
+              }
+
+              if (out[1].toLowerCase() !== "waitlist") {
+                storedData.committeeSizes[out[1]] += 1;
+                localStorage.setItem("sheetData", JSON.stringify(storedData));
+                if (automaticEmails) {
+                  await sendAllotmentEmail(
+                    out[0][0],
+                    out[1],
+                    out[0][5],
+                    out[0][7],
+                    out[0][1],
+                    false
+                  );
+                }
+
+                setConsoleData((prevData) => [
+                  ...prevData,
+                  <div key={prevData.length} className={`bg-[#11320b] text-[white] w-full py-1 px-2`}>
+                    {out[0][0]} got allotted to {out[0][out[0].length - 3]} in {out[1]}
+                  </div>,
+                ]);
+              } else {
+                storedData.waitlistSize += 1;
+                localStorage.setItem("sheetData", JSON.stringify(storedData));
+
+                setConsoleData((prevData) => [
+                  ...prevData,
+                  <div key={prevData.length} className={`bg-[#481310] w-full py-1 px-2 text-[white]`}>
+                    {out[0][0]} got Waitlisted :(
+                  </div>,
+                ]);
+              }
+              new_rows[i].splice(1);
+            })
+            .catch((error) => {
+              console.error("Error posting to committee sheet:", error);
+            });
+        }
+      }
+    } catch (error) {
+      processing = false;
+      setCubeAnimation("/SAD.webm");
+      console.error("Error during allotment:", error);
+    } finally {
+      if (alloting) {
+        processing = false;
+        setCubeAnimation("/SAD.webm");
+      }
+    }
+  }
+
+  return (
+    <DashboardContext.Provider
+      value={{
+        cubeAnimation,
+        setCubeAnimation,
+        checkUsers,
+        startAllotment,
+        alloting,
+        processing,
+        alloting,
+        setAlloting,
+        consoleData,
+        setConsoleData,
+      }}
+    >
+      {children}
+    </DashboardContext.Provider>
+  );
+};
+
+export default DashboardState;
