@@ -54,3 +54,59 @@ const EmailState = ({ children }) => {
           `${import.meta.env.VITE_BACKEND_APIS}/api/emails/allotment`,
           {
             to: email,
+            cc: allotrixUser.allotmentEmail,
+            subject: reallotment
+              ? allotrixUser.reAllotmentEmailSubject
+              : allotrixUser.AllotmentEmailSubject,
+            html: reallotment
+              ? reAllotmentEmailTemplate
+              .replace(/\$\(sheetid\)/gi, allotrixUser.spreadSheetLink)
+                  .replace("$(name)", name)
+                  .replace(/\$\(committee\)/gi, committee)
+                  .replace(/\$\(country\)/gi, country)
+                  .replace(/\$\(reason\)/gi, reason)
+                    .replace(/\$\(emailid\)/gi, email)
+                  .replace(
+                    /\$\(spreadsheetId\)/gi,
+                    allotrixUser.spreadSheetLink
+                  )
+              : emailTemplate
+              .replace(/\$\(sheetid\)/gi, allotrixUser.spreadSheetLink)
+                  .replace("$(name)", name)
+                  .replace(/\$\(committee\)/gi, committee)
+                  .replace(/\$\(reason\)/gi, reason)
+                  .replace(/\$\(emailid\)/gi, email)
+                  .replace(/\$\(country\)/gi, country)
+                  .replace(
+                    /\$\(spreadsheetId\)/gi,
+                    allotrixUser.spreadSheetLink
+                  ),
+            attachments: [],
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+      }
+    } catch (error) {
+      console.error("Error sending email", error);
+    }
+  };
+
+  return (
+    <EmailContext.Provider
+      value={{
+        emailTemplate,
+        sendAllotmentEmail,
+        automaticEmails,
+        setAutomaticEmails,
+      }}
+    >
+      {children}
+    </EmailContext.Provider>
+  );
+};
+
+export default EmailState;
