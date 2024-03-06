@@ -24,3 +24,28 @@ async function getCOMData(data) {
   }
 }
 
+async function fetchData(sheets, spreadsheetId, sheetName) {
+  try {
+    const response = await sheets.spreadsheets.values.get({
+      spreadsheetId: spreadsheetId,
+      range: `${sheetName}!A:Z`,
+    });
+
+    const values = response.data.values;
+    const valuesWithoutHeader = values ? values.slice(1) : [];
+
+    //console.log("Values without header:", valuesWithoutHeader);
+    return values;
+  } catch (error) {
+    console.error('Error fetching sheet data:', error);
+    throw error;
+  }
+}
+
+if (parentPort) {
+  getCOMData(workerData)
+    .then(result => parentPort.postMessage({ result }))
+    .catch(error => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = getCOMData;
+}
