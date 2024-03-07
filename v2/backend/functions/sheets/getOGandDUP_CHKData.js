@@ -45,3 +45,49 @@ async function getOGSheet(sheets, spreadsheetId) {
         // Getting all values from the sheet
         const response = await sheets.spreadsheets.values.get({
             spreadsheetId: spreadsheetId,
+            range: `${sheetName}!A:AZ`,
+        });
+
+        // Extract values
+        const values = response.data.values;
+        const valuesWithoutHeader = values ? values.slice(1) : [];
+
+        console.log("Values without header:", valuesWithoutHeader);
+        return values;
+
+    } catch (error) {
+        console.error('Error fetching sheet data:', error);
+        throw error;
+    }
+}
+
+async function getDUP_CHKSheet(sheets, spreadsheetId) {
+    try {
+        const sheetName = 'DUP_CHK';
+
+        // Getting all values from the sheet
+        const response = await sheets.spreadsheets.values.get({
+            spreadsheetId: spreadsheetId,
+            range: `${sheetName}!A:AZ`,
+        });
+
+        // Extract values
+        const values = response.data.values;
+        const valuesWithoutHeader = values ? values.slice(1) : [];
+
+        console.log("Values without header:", valuesWithoutHeader);
+        return values;
+
+    } catch (error) {
+        console.error('Error fetching sheet data:', error);
+        throw error;
+    }
+}
+
+if (parentPort) {
+    getOGandDUP_CHK(workerData)
+      .then(result => parentPort.postMessage({ result }))
+      .catch(error => parentPort.postMessage({ error: error.message }));
+} else {
+    module.exports = getOGandDUP_CHK;
+}
