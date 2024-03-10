@@ -1,0 +1,32 @@
+const { google } = require("googleapis");
+const { assignApi } = require('../../ApiStateManager'); // Import assignApi function from ApiStateManager
+const { parentPort, workerData } = require('worker_threads');
+
+async function getSheetIds(data) {
+  const apiClientInfo = assignApi(); // Assign an API client
+  if (!apiClientInfo) {
+    throw new Error('All APIs are busy. Please try again later.');
+  }
+
+  try {
+    // INIT ALL INSTANCES
+    const auth = await apiClientInfo.client(); // Use the assigned API client
+    const sheets = google.sheets({ version: "v4", auth });
+    const spreadsheetId = data.sheet;
+
+    //---------process--------//
+    console.log('process starting');
+    const [newSheetIds, newSheetNames] = await getSheetData(sheets, spreadsheetId);
+    console.log("New Sheet IDs:", newSheetIds);
+    console.log("New Sheet Names:", newSheetNames);
+
+    const sheetIdNameMap = newSheetNames.reduce((acc, sheetName, index) => {
+      acc[sheetName] = newSheetIds[index];
+      return acc;
+    }, {});
+
+    console.log(sheetIdNameMap);
+    console.log(`Request processed by API: ${apiClientInfo.name}`);
+
+    return sheetIdNameMap;
+  } catch (error) {
