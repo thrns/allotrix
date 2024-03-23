@@ -25,3 +25,30 @@ async function deleteMatrixCommitteeSheet(req) {
 
     // Delete the committee sheet from Google Sheets
     const response = await sheets.spreadsheets.batchUpdate({
+      spreadsheetId: spreadsheetId,
+      resource: {
+        requests: [
+          {
+            deleteSheet: {
+              sheetId: sheetId
+            }
+          }
+        ]
+      }
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting committee from Google Sheet:', error);
+    throw error;
+  }
+  
+}
+
+if (parentPort) {
+    deleteMatrixCommitteeSheet(workerData)
+    .then((result) => parentPort.postMessage({ result }))
+    .catch((error) => parentPort.postMessage({ error: error.message }));
+} else {
+  module.exports = deleteMatrixCommitteeSheet;
+}
