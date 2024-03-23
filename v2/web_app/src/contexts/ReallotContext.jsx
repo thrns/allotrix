@@ -24,3 +24,29 @@ const ReallotState = ({ children }) => {
             const allSheetsData = response.data
 
             for(const i of allSheetsData){
+
+                if(i.range.includes(committeeName)){
+                    setDelegates(i.values.slice(1)); 
+                }
+
+
+
+
+            }
+
+            console.log(allSheetsData)
+        } catch (error) {
+            console.error("Error calling the API:", error);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <ReallotContext.Provider value={{ delegates, setDelegates, fetchDelegatesForReallotment }}>
+            {children}
+        </ReallotContext.Provider>
+    )
+}
+
+export default ReallotState;
