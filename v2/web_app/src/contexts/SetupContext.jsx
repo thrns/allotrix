@@ -197,3 +197,201 @@ const SetupState = ({ children }) => {
         setSetup(prevSetup => ({
             ...prevSetup,
             allotmentEmailSubject: allotmentEmailSubject
+            
+          }));
+        
+      }, [allotmentEmailSubject])
+
+    //update -> re-allotment email subject changes
+    useEffect(()=>{
+      setSetup(prevSetup => ({
+          ...prevSetup,
+          reAllotmentEmailSubject: reAllotmentEmailSubject
+          
+        }));
+      
+    }, [reAllotmentEmailSubject])
+
+    //update -> allotment email template changes
+    useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            allotmentEmailHtml: chosenAllotmentEmailTemplate
+            
+          }));
+        
+      }, [chosenAllotmentEmailTemplate])
+
+     //update -> re allotment email template changes
+     useEffect(()=>{
+      setSetup(prevSetup => ({
+          ...prevSetup,
+          reAllotmentEmailHtml: chosenReAllotmentEmailTemplate
+          
+        }));
+      
+    }, [chosenReAllotmentEmailTemplate])
+    
+    
+
+    //update -> automation preference changes
+     useEffect(()=>{
+        setSetup(prevSetup => ({
+            ...prevSetup,
+            automationPreference: automationPreference
+            
+          }));
+        
+      }, [automationPreference])
+    
+
+
+
+
+    //button fucntions 
+
+    const nextStep = () => {
+        setCurrentStep(currentStep + 1);
+    };
+
+    const prevStep = () => {
+        if(currentStep < 0){
+            setCurrentStep(0)
+        }
+        setCurrentStep(currentStep - 1);
+    };
+
+    //============Push data to firebase=========
+
+
+  
+
+    async function writeSetUpDataToRealDb(UID, displayName, photo) {
+        try {
+            let MatrixData = countryData
+            let Agendas = agendas
+            //============cleaning matrix data==================
+            let DupMatrix = {};
+
+            for (let committee in MatrixData) {
+              if (!DupMatrix.hasOwnProperty(committee)) {
+                DupMatrix[committee] = {};
+              }
+              for (let pertinency in MatrixData[committee]) {
+                if (!DupMatrix.hasOwnProperty(pertinency)) {
+                  DupMatrix[committee][pertinency] = [];
+                }
+                for (let country of MatrixData[committee][pertinency]) {
+                  if (!DupMatrix[committee][pertinency].includes(country)) {
+                    DupMatrix[committee][pertinency].push(country);
+                  }
+                }
+              }
+            }
+          
+            MatrixData = DupMatrix;
+          
+            for (let committee in MatrixData) {
+              const mostPertinent = MatrixData[committee]["mostPertinent"];
+              const moderatelyPertinent = MatrixData[committee]["moderatelyPertinent"];
+              const leastPertinent = MatrixData[committee]["leastPertinent"];
+          
+              const filteredModeratelyPertinent = moderatelyPertinent.filter(
+                (country) => !mostPertinent.includes(country),
+              );
+          
+              const filteredLeastPertinent = leastPertinent.filter(
+                (country) => !moderatelyPertinent.includes(country),
+              );
+          
+              MatrixData[committee]["moderatelyPertinent"] = filteredModeratelyPertinent;
+              MatrixData[committee]["leastPertinent"] = filteredLeastPertinent;
+            }
+            //===================matrix data cleaned==================
+
+        
+          const displayNameMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/displayName`);
+          const photoURLMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/PhotoURL`);
+
+          const committeeAgendaRef = ref(allotrixRealDb, `matrixData/${UID}/committeeAgenda`);
+          const constraintsMatrixRef = ref(allotrixRealDb, `matrixData/${UID}/constraints`);
+
+
+
+      
+          await set(constraintsMatrixRef, {mostPertinent: mostPert, moderatelyPertinent: modPert, leastPertinent: leastPert},);
+
+          await set(displayNameMatrixRef, { displayName });
+      
+      
+          await set(photoURLMatrixRef, { photoURL: photo });
+          await set(committeeAgendaRef, { committeeAgenda: Agendas });
+
+      
+
+        } 
+        catch (error) {
+          console.error("Error writing to real-time database:", error);
+          throw error; 
+        }
+      }
+      
+
+
+      async function writeSetUpDataFirestore(uid, matrixSheetUrl, allotmentSheetUrl , chosenAllotmentEmailTemplate, chosenReAllotmentEmailTemplate, spreadsheetId, email, automationPreference) {
+        try {
+            // Set HTML ----> "user_html" 
+            await setDoc(doc(allotrixDb, 'user_html', uid), {
+                allotmentHTML: chosenAllotmentEmailTemplate,
+                reAllotmentHTML: chosenReAllotmentEmailTemplate
+            });
+            
+            // Update or set ----> "user_data"
+            const userDataDocRef = doc(allotrixDb, 'user_data', uid);
+            const userDataDocSnap = await getDoc(userDataDocRef);
+    
+            if (userDataDocSnap.exists()) {
+                await updateDoc(userDataDocRef, {
+                    spreadSheetLink: spreadsheetId,
+                    matrixSpreadsheet: matrixSheetUrl,
+                    allotmentMatrixSpreadsheet: allotmentSheetUrl,
+                    allotmentEmail: email,
+                    AllotmentEmailSubject: allotmentEmailSubject,
+                    reAllotmentEmailSubject: reAllotmentEmailSubject,
+                    automationPreference: automationPreference,
+                });
+
+            }
+            else{
+                return false
+            }
+    
+        
+        } catch (error) {
+            console.error("Error writing data to Firestore:", error);
+        }
+    }
+
+    return (
+        <SetupContext.Provider value={{ 
+            setup,
+            sheetLinkStatus, setSheetLinkStatus, 
+            currentStep, setCurrentStep, nextStep, prevStep, 
+            committees, setCommittees, spreadsheet, setSpreadsheet, spreadsheetID, setSpreadsheetID,
+            mostPert, setMostPert, modPert, setModPert, leastPert, setLeastPert, agendas, setAgendas,
+            comSize, setComSize, countryData,  setCountryData,
+            allotmentEmailSubject, setAllotmentEmailSubject, reAllotmentEmailSubject, setReAllotmentEmailSubject, email, setEmail,
+            automationPreference, setautomationPreference, chosenAllotmentEmailTemplate, setChosenAllotmentEmailTemplate, chosenReAllotmentEmailTemplate, setChosenReAllotmentEmailTemplate,
+            Authenticated, setAuthenticated,
+            writeSetUpDataToRealDb, writeSetUpDataFirestore, matrixData
+
+            
+
+            }}>
+            {children}
+        </SetupContext.Provider>
+    )
+}
+
+export default SetupState;
+
