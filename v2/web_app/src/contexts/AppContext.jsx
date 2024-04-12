@@ -39,3 +39,43 @@ const AppState = ({ children }) => {
 
             if (userSnapshot.exists()) {
                 const userData = {
+                    uid: userSnapshot.id,
+                    ...userSnapshot.data()
+                };
+
+                setAllotrixUser(userData);
+                const encryptedData = encryptLocalData(allotrixUser);
+                localStorage.setItem('allotrixUser', encryptedData);
+            } else {
+                console.log("No such document!");
+            }
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+        }
+    };
+
+    useEffect(() => {
+        if (allotrixUser) {
+            const sheetID = allotrixUser?.spreadSheetLink;
+
+            async function getHeader() {
+                try {
+                    const headerVar = await header(sheetID);
+                    setHead(headerVar);
+                } catch (error) {
+                    console.error("Error getting header:", error);
+                }
+            }
+
+            getHeader();
+        }
+    }, [allotrixUser]);
+
+    return (
+        <AppContext.Provider value={{ allotrixUser, head, setHead, noUserCount, setNoUserCount }}>
+            {children}
+        </AppContext.Provider>
+    );
+};
+
+export default AppState;
