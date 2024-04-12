@@ -46,3 +46,52 @@ const AutomationPref = () => {
                     </h3>
                 </nav>
                 <div className='px-5 py-6'>
+                <article className='flex items-center gap-6 mt-2 text-[#fff] w-full'>
+                    <h1 className='text-xl'>
+                    When committee Preference fails
+                    </h1>
+                    <select
+                        name='automationPreference'
+                        id="automationPreference"
+                        value={automationPreference}
+                        onChange={handleSelectChange}
+                        className='border-none text-[#000] w-full outline-none text-lg px-4 py-[10px] rounded-md'
+                    >
+                        <option value="Put in waitList">Put in waitList</option>
+                        <option value="Allot the closest country to delegate's preference">Allot the closest country to delegate's preference</option>
+                        <option value="Proceed with next committee perference">Proceed with next committee perference</option>
+                    </select>
+                                
+                </article>
+                   
+                </div>
+            </section>
+
+           
+
+            <section>
+            <div className='justify-end flex items-center gap-3 '>
+       
+                <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                <FaArrowLeft /> Prev
+                </button>
+
+                <Popup overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} trigger={<button className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                    Finish <FaArrowRight />
+                </button>} modal nested>
+                    {
+                        (close) => (
+                            <Confirmation title={'Are you sure you want to finish your setup?'} onNo={()=>close()} onYes={() => setConfirmed(!confirmed)} />
+                        )
+                    }
+                </Popup>
+
+            </div>
+
+            </section>
+
+        </main>
+  )
+}
+
+export default AutomationPref
