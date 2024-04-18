@@ -96,3 +96,100 @@ const AuthState = ({ children }) => {
     const handlePasswordReset = async (event) => {
         event.preventDefault();
         try {
+            setLoaderContextLoading(true);
+            await sendPasswordResetEmail(webAuth, newUser.email);
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}>
+                    <ToastMessage title={'Success!'} message={`Password reset mail has been sent to your email ID.`} error={false} />
+                </div>
+            ));
+            setLoaderContextLoading(false);
+        } catch (error) {
+            console.error(error);
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[420px] px-4 py-2 border border-allotrix-std rounded-md`}>
+                    <ToastMessage title={'Oops!'} message={`Enter your email ID to get a password reset mail.`} error={true} />
+                </div>
+            ));
+            setLoaderContextLoading(false);
+        }
+    };
+
+    const handleSignOut = async () => {
+        try {
+            setLoaderContextLoading(true);
+            await webAuth.signOut();
+            toast.custom((t) => (
+                <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}>
+                    <ToastMessage title={'Success!'} message={`You are signed out`} error={false} />
+                </div>
+            ));
+            setUser(null);
+            localStorage.removeItem('user');
+            localStorage.removeItem('allotrixUser');
+            localStorage.removeItem('sheetData');
+            localStorage.removeItem('sheetIds');
+            localStorage.removeItem('alloting');
+            localStorage.removeItem('automaticEmails');
+            setLoaderContextLoading(false);
+            navigate('/login');
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const fetchUserData = async (uid) => {
+        try {
+            const userRef = doc(webDb, 'user_data', uid);
+            const userDoc = await getDoc(userRef);
+
+            if (userDoc.exists()) {
+                const userData = {
+                    uid,
+                    ...userDoc.data()
+                };
+                const encryptedData = encryptLocalData(userData);
+                localStorage.setItem('user', encryptedData);
+                setUser(userData);
+                console.log('User data set:', userData);
+            } else {
+                localStorage.removeItem('user');
+                setUser(null);
+            }
+        } catch (err) {
+            console.error("Error fetching user document:", err);
+            localStorage.removeItem('user');
+            setUser(null);
+        }
+        setLoading(false);
+    };
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(webAuth, (authUser) => {
+            if (authUser) {
+                const localStorageUser = localStorage.getItem('user');
+                const decryptedData = decryptLocalData(localStorageUser);
+                if (localStorageUser && decryptedData.uid === authUser.uid) {
+                    setUser(decryptedData);
+                    setLoading(false);
+                } else {
+                    fetchUserData(authUser.uid);
+                }
+            } else {
+                localStorage.removeItem('user');
+                setUser(null);
+                setLoading(false);
+            }
+        });
+
+        return () => unsubscribe();
+    }, []);
+
+    return (
+        <AuthContext.Provider value={{ user, loading, handleSignOut, handleGoogleLogin, handlePasswordReset, newUser, setNewUser, handleLogin, encryptLocalData, decryptLocalData }}>
+            {children}
+        </AuthContext.Provider>
+    );
+};
+
+export default AuthState;
