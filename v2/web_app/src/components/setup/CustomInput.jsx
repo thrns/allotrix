@@ -157,3 +157,162 @@ const CustomInput = () => {
   }, [committeeData, countryData]);
 
 
+  //handle height
+  useEffect(() => {
+    const handleHeight = () => {
+      const textareas = document.querySelectorAll("textarea");
+      textareas.forEach((textarea) => {
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+      });
+    };
+
+    handleHeight();
+  }, [countryData]);
+
+  return (
+    <main>
+      {
+        loading && (<Loader />)
+      }
+      <section className="border-2 border-allotrix-std rounded-md font-allotrix-font ">
+        <nav className="text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]">
+          <h3 className="flex items-center gap-1">
+            Custom Input
+            <span data-tooltip-id="custom-tip" className="text-2xl cursor-pointer">
+              <IoHelpCircle />
+            </span>
+            <Tooltip id="custom-tip" place='right' effect='solid' variant='light' content={<TipContent title={'Custom Input'} message={"Paste your countries and make sure to click on 'optimize' before you proceed."} />} />
+          </h3>
+        </nav>
+
+        {committeeData.map((com, index) => (
+          <article
+            className="border-2 rounded-md font-allotrix-font m-4"
+            key={index}
+          >
+            <nav className="text-lg font-allotrix-font px-4 py-2 rounded-md  bg-[#242529] text-[white]">
+              {/*Committee name */}
+              <h3 className="flex text-2xl items-center gap-1 text-bold">
+                {com.name}
+              </h3>
+              {/*Countries Count */}
+              <span
+                className={
+                  comSize[com.name] > com.members
+                    ? "text-allotrix-std"
+                    : "text-[#fff]"
+                }
+              >
+                Country Count: {comSize[com.name]}/{com.members}
+              </span>
+            </nav>
+            <div className="px-5 py-6 text-[#fff]">
+              {/*most pertinent */}
+              <label className="block mb-4 ">
+                <h3 className="flex  gap-2">
+                  Most Pertinent:
+                  <span data-tooltip-id="mostPert-tip" className="text-xl self-center cursor-pointer">
+                    <IoHelpCircle />
+                  </span>
+                  <Tooltip id="mostPert-tip" place='right' effect='solid' variant='light' content={<TipContent message={"Paste your most pertinent countries here."} />} />
+                </h3>
+
+                <textarea
+                  className="resize-none capitalize text-[#000] block w-full border border-gray-300 rounded-md p-2"
+                  rows="1"
+                  onChange={(e) => {
+                    handleChange(e);
+                  }}
+                  value={countryData[com.name]?.mostPertinent || ""}
+                  placeholder="countries separated by commas"
+                  name={com.name + " " + "mostPertinent"}
+                ></textarea>
+              </label>
+
+              {/*moderately pertinent */}
+
+              <label className="block mb-4">
+                <h3 className="flex  gap-2">
+                  Moderately Pertinent:
+                  <span data-tooltip-id="modPert-tip" className="text-xl self-center cursor-pointer">
+                    <IoHelpCircle />
+                  </span>
+                  <Tooltip id="modPert-tip" place='right' effect='solid' variant='light' content={<TipContent message={"Paste your moderately pertinent countries here."} />} />
+                </h3>
+                <textarea
+                  className="resize-none capitalize text-[#000] block w-full border border-gray-300 rounded-md p-2"
+                  rows="1"
+                  value={countryData[com.name]?.moderatelyPertinent || ""}
+                  onChange={(e) => {
+                    handleChange(e);
+                  }}
+                  placeholder="countries separated by commas"
+                  name={com.name + " " + "moderatelyPertinent"}
+                ></textarea>
+              </label>
+
+              {/*least pertinent */}
+
+              <label className="block mb-4">
+                <h3 className="flex  gap-2">
+                  Least Pertinent:
+                  <span data-tooltip-id="leastPert-tip" className="text-xl self-center cursor-pointer">
+                    <IoHelpCircle />
+                  </span>
+                  <Tooltip id="leastPert-tip" place='right' effect='solid' variant='light' content={<TipContent message={"Paste your least pertinent countries here."} />} />
+                </h3>
+                <textarea
+                  className="resize-none capitalize text-[#000] block w-full border border-gray-300 rounded-md p-2"
+                  rows="1"
+                  value={countryData[com.name]?.leastPertinent || ""}
+                  onChange={(e) => {
+                    handleChange(e);
+                  }}
+                  placeholder="countries separated by commas"
+                  name={com.name + " " + "leastPertinent"}
+                ></textarea>
+              </label>
+            </div>
+          </article>
+        ))}
+        <p className={"text-allotrix-std text-sm mt-1 ml-4"}>
+          {errors.matrixError}
+        </p>
+      </section>
+      {/*optimise countries bar */}
+
+
+
+      <div className="flex mt-5 justify-between p-4 items-center gap-3  border-2 rounded-md border-allotrix-std bg-[#242529]">
+        <p className="text-[white]">Make sure countries are inputed by their official names</p>
+          <button
+            onClick={optimizeCountries}
+            className="text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 active:scale-95"
+          >
+            Optimize Countries <FaArrowRight />
+          </button>
+        
+      </div>
+      {/*next prev bar */}
+
+      <div className="justify-end flex items-center gap-3 ">
+        <button
+          onClick={prevStep}
+          className="text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95"
+        >
+          <FaArrowLeft /> Prev
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95"
+        >
+          Next <FaArrowRight />
+        </button>
+      </div>
+    </main>
+  );
+};
+
+export default CustomInput;
