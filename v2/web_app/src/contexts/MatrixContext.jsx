@@ -184,3 +184,189 @@ const MatrixState = ({ children }) => {
             t.visible ? "animate-enter" : "animate-leave"
           } bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}
         >
+          <ToastMessage
+            title={"Success!"}
+            message={`Deleted countries from ${committeeName} committee successfully`}
+            error={false}
+          />
+        </div>
+      ));
+      addLog(`Deleted countries from ${committeeName} committee`);
+    } catch (error) {
+      console.error("Error deleting countries:", error);
+      toast.custom((t) => (
+        <div
+          className={`${
+            t.visible ? "animate-enter" : "animate-leave"
+          } bg-[black] w-[420px] px-4 py-2 border border-allotrix-std rounded-md`}
+        >
+          <ToastMessage
+            title={"Oops!"}
+            message={`Failed to delete countries`}
+            error={true}
+          />
+        </div>
+      ));
+    }
+  };
+
+  // Add Countries to Committee
+  const addCountries = async (
+    committeeName,
+    mostPertinentArray,
+    moderatelyPertinentArray,
+    leastPertinentArray
+  ) => {
+    try {
+      await axios.post(
+        `${import.meta.env.VITE_BACKEND_APIS}/api/matrix/addNewMatrixCountries`,
+        {
+          sheetLink: allotrixUser.matrixSpreadsheet, // Matrix spreadsheet link
+          committeeName,
+          mostPertinent: mostPertinentArray,
+          moderatelyPertinent: moderatelyPertinentArray,
+          leastPertinent: leastPertinentArray,
+          sheetId: matrixSheetsData[committeeName]
+        }
+      );
+
+      await axios.post(
+        `${import.meta.env.VITE_BACKEND_APIS}/api/matrix/addNewMatrixCountries`,
+        {
+          sheetLink: allotrixUser.allotmentMatrixSpreadsheet, // allotment spreadsheet link
+          committeeName,
+          mostPertinent: mostPertinentArray,
+          moderatelyPertinent: moderatelyPertinentArray,
+          leastPertinent: leastPertinentArray,
+          sheetId: allotmentMatrixSheetsData[committeeName]
+        }
+      );
+
+      setCommitteeMatrix((prevCommitteeMatrix) => {
+        // Create a copy of the previous committee matrix
+        const updatedMatrix = { ...prevCommitteeMatrix };
+      
+        // Find the committee by its name and update it
+        if (updatedMatrix[committeeName]) {
+          updatedMatrix[committeeName] = {
+            ...updatedMatrix[committeeName],
+            leastPertinent: [
+              ...new Set([
+                ...(updatedMatrix[committeeName].leastPertinent || []),
+                ...leastPertinentArray,
+              ]),
+            ],
+            moderatelyPertinent: [
+              ...new Set([
+                ...(updatedMatrix[committeeName].moderatelyPertinent || []),
+                ...moderatelyPertinentArray,
+              ]),
+            ],
+            mostPertinent: [
+              ...new Set([
+                ...(updatedMatrix[committeeName].mostPertinent || []),
+                ...mostPertinentArray,
+              ]),
+            ],
+          };
+        }
+      
+        return updatedMatrix;
+      });
+      
+      toast.custom((t) => (
+        <div
+          className={`${
+            t.visible ? "animate-enter" : "animate-leave"
+          } bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}
+        >
+          <ToastMessage
+            title={"Success!"}
+            message={`Added countries to ${committeeName} committee successfully.`}
+            error={false}
+          />
+        </div>
+      ));
+      addLog(`Added countries to ${committeeName} committee`);
+    } catch (error) {
+      console.error("Error adding countries:", error);
+      toast.custom((t) => (
+        <div
+          className={`${
+            t.visible ? "animate-enter" : "animate-leave"
+          } bg-[black] w-[420px] px-4 py-2 border border-allotrix-std rounded-md`}
+        >
+          <ToastMessage
+            title={"Oops!"}
+            message={`Failed to add countries.`}
+            error={true}
+          />
+        </div>
+      ));
+    }
+  };
+
+  // Delete specific country from allotment matrix
+  const deleteCountryAllotment = async (committee, pertinency, country) => {
+    try {
+      await axios.post(
+        `${
+          import.meta.env.VITE_BACKEND_APIS
+        }/api/matrix/deleteCountryAllotment`,
+        {
+          sheetLink: allotrixUser.allotmentMatrixSpreadsheet, // Allotment spreadsheet link
+          committee,
+          pertinency,
+          country,
+        }
+      );
+      // Handle state update here if necessary
+    } catch (error) {
+      console.error(
+        `Error deleting country from ${committee}/${pertinency}:`,
+        error
+      );
+    }
+  };
+
+  // Add specific country to allotment matrix
+  const addCountryAllotment = async (committeeName, pertinency, country) => {
+    try {
+      await axios.post(
+        `${import.meta.env.VITE_BACKEND_APIS}/api/matrix/addCountryAllotment`,
+        {
+          sheetLink: allotrixUser.allotmentMatrixSpreadsheet, // Allotment spreadsheet link
+          committeeName,
+          pertinency,
+          country,
+        }
+      );
+      // Handle state update here if necessary
+    } catch (error) {
+      console.error(
+        `Error adding country to ${committeeName}/${pertinency}:`,
+        error
+      );
+    }
+  };
+
+  return (
+    <MatrixContext.Provider
+      value={{
+        committeeMatrix,
+        allotmentMatrix,
+        deleteCommittee,
+        deleteCountries,
+        addCountries,
+        fetchCommitteeMatrix,
+        fetchAllotmentMatrix,
+        addCountryAllotment,
+        deleteCountryAllotment,
+      }}
+    >
+      {children}
+    </MatrixContext.Provider>
+  );
+};
+
+export default MatrixState;
