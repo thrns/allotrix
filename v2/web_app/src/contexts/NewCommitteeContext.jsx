@@ -87,3 +87,91 @@ const NewCommitteeState = ({ children }) => {
       for (let pertinency in matrixData[committee]) {
         if (!Array.isArray(matrixData[committee][pertinency])) {
           return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  // Push data to Firebase
+  async function writeSetUpDataToRealDb(UID) {
+    try {
+      let MatrixData = countryData;
+      let DupMatrix = {};
+
+      for (let committee in MatrixData) {
+        if (!DupMatrix.hasOwnProperty(committee)) {
+          DupMatrix[committee] = {};
+        }
+        for (let pertinency in MatrixData[committee]) {
+          if (!DupMatrix[committee].hasOwnProperty(pertinency)) {
+            DupMatrix[committee][pertinency] = [];
+          }
+          for (let country of MatrixData[committee][pertinency]) {
+            if (!DupMatrix[committee][pertinency].includes(country)) {
+              DupMatrix[committee][pertinency].push(country);
+            }
+          }
+        }
+      }
+
+      MatrixData = DupMatrix;
+
+      // Remove duplicates and conflicting countries between pertinencies
+      for (let committee in MatrixData) {
+        const mostPertinent = MatrixData[committee]["mostPertinent"] || [];
+        const moderatelyPertinent =
+          MatrixData[committee]["moderatelyPertinent"] || [];
+        const leastPertinent = MatrixData[committee]["leastPertinent"] || [];
+
+        MatrixData[committee]["moderatelyPertinent"] = moderatelyPertinent.filter(
+          (country) => !mostPertinent.includes(country)
+        );
+
+        MatrixData[committee]["leastPertinent"] = leastPertinent.filter(
+          (country) => !moderatelyPertinent.includes(country)
+        );
+      }
+
+      // Validate before pushing to Firebase
+      if (validateMatrixData(MatrixData)) {
+        const allotmentMatrixRef = ref(
+          allotrixRealDb,
+          `matrixData/${UID}/allotmentMatrix`
+        );
+        const originalMatrixRef = ref(
+          allotrixRealDb,
+          `matrixData/${UID}/originalMatrix`
+        );
+
+        await update(allotmentMatrixRef, MatrixData);
+        await update(originalMatrixRef, MatrixData);
+      } else {
+        console.error("Invalid matrix data structure.");
+      }
+    } catch (error) {
+      console.error("Error writing to real-time database:", error);
+      throw error;
+    }
+  }
+
+  return (
+    <NewCommitteeContext.Provider
+      value={{
+        committees,
+        setCommittees,
+        comSize,
+        countryData,
+        setComSize,
+        setCountryData,
+        setup,
+        setSetup,
+        writeSetUpDataToRealDb,
+      }}
+    >
+      {children}
+    </NewCommitteeContext.Provider>
+  );
+};
+
+export default NewCommitteeState;
