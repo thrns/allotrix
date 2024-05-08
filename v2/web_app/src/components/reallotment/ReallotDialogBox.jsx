@@ -123,3 +123,127 @@ const ReallotDialogBox = ({ delegate, committeeName, delegateIndex }) => {
                 </div>
             ));
         } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        setReallotment(prevState => ({
+            ...prevState,
+            country: ""
+        }));
+    }, [reallotment.pertinency, reallotment.committee]);
+
+    return (
+        <>
+            <Popup contentStyle={{ background: 'transparent', border: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center' }} overlayStyle={{ background: 'rgba(0, 0, 0, .5)' }} trigger={<button className="text-[#ffffff] text-lg font-bold md:w-[5%] text-center bg-allotrix-std rounded-md p-2 flex gap-2 items-center justify-center">
+                <IoReload className='font-extrabold text-xl' />
+            </button>} modal nested>
+                {
+                    (close) => (
+                        <div className='md:min-w-[600px] font-allotrix-font bg-[#232323] text-[white] rounded-lg hover:cursor-pointer lg:w-[500px] border-[1px] flex flex-col items-center border-solid border-allotrix-std py-4 px-10'>
+                            <h2 className='text-center font-bold text-2xl text-allotrix-std'>
+                                Re-allotment
+                            </h2>
+                            <aside className='flex flex-col my-5 gap-6 items-center'>
+                                <article className='flex flex-col md:flex-row gap-2 items-center md:gap-5 justify-center'>
+                                    <label className='flex flex-col gap-2'>
+                                        <p>Existing Pertinency</p>
+                                        <input value={committeeName?.toLowerCase().includes('double') ? delegate[9] : delegate[6]} disabled className='px-2 py-1 border-none outline-none rounded-md text-[black]' type="text" />
+                                    </label>
+                                    <LuArrowUpFromDot className='md:rotate-[90deg] rotate-[180deg] text-2xl' />
+                                    <label className='flex flex-col gap-2'>
+                                        <p>New Pertinency</p>
+                                        <select name="pertinency" value={reallotment.pertinency} onChange={handleSelectChange} className='px-2 py-1 w-[220px] border-none outline-none rounded-md text-[black]'>
+                                            <option value="" disabled>Select Pertinency</option>
+                                            <option value="leastPertinent">leastPertinent</option>
+                                            <option value="moderatelyPertinent">moderatelyPertinent</option>
+                                            <option value="mostPertinent">mostPertinent</option>
+                                        </select>
+                                    </label>
+                                </article>
+                                <article className='flex flex-col md:flex-row gap-2 items-center md:gap-5 justify-center'>
+                                    <label className='flex flex-col gap-2'>
+                                        <p>Existing Committee</p>
+                                        <input value={committeeName?.toLowerCase().includes('double') ? delegate[7] : delegate[4]} disabled className='px-2 py-1 border-none outline-none rounded-md text-[black]' type="text" />
+                                    </label>
+                                    <LuArrowUpFromDot className='md:rotate-[90deg] rotate-[180deg] text-2xl' />
+                                    <label className='flex flex-col gap-2'>
+                                        <p>New Committee</p>
+                                        <select name="committee" value={reallotment.committee} onChange={handleSelectChange} className='px-2 py-1 w-[220px] border-none outline-none rounded-md text-[black]'>
+                                            <option value="" disabled>Select Committee</option>
+                                            {
+                                                Object.entries(allotmentMatrix || {}).map(([committeeKey, committeeValue], index) => (
+                                                    <option key={index} value={committeeValue?.committeeName} className={`${committeeName?.toLowerCase().includes('double') && !committeeValue?.committeeName?.toLowerCase().includes('double') && 'hidden'} ${!committeeName?.toLowerCase().includes('double') && committeeValue?.committeeName?.toLowerCase().includes('double') && 'hidden'}`}>
+                                                        {committeeValue?.committeeName}
+                                                    </option>
+                                                ))
+                                            }
+                                        </select>
+                                    </label>
+                                </article>
+                                <article className='flex flex-col md:flex-row gap-2 items-center md:gap-5 justify-center'>
+                                    <label className='flex flex-col gap-2'>
+                                        <p>Existing Country</p>
+                                        <input value={committeeName?.toLowerCase().includes('double') ? delegate[8] : delegate[5]} disabled className='px-2 py-1 border-none outline-none rounded-md text-[black]' type="text" />
+                                    </label>
+                                    <LuArrowUpFromDot className='md:rotate-[90deg] rotate-[180deg] text-2xl' />
+                                    <label className='flex flex-col gap-2'>
+                                        <p>New Country</p>
+                                        <select
+                                            name="country"
+                                            value={reallotment.country}
+                                            onChange={handleSelectChange}
+                                            className='px-2 py-1 w-[220px] border-none outline-none rounded-md text-[black]'
+                                        >
+                                            <option value="" disabled>Select Country</option>
+                                            {
+                                                Object.entries(allotmentMatrix).flatMap(([committeeKey, committeeValue]) => {
+                                                    if (committeeValue.committeeName === reallotment.committee) {
+                                                        if (reallotment.pertinency === "leastPertinent" && committeeValue.leastPertinent?.length > 0) {
+                                                            return committeeValue.leastPertinent.map((country, index) => (
+                                                                <option key={index} value={country}>
+                                                                    {country}
+                                                                </option>
+                                                            ));
+                                                        } else if (reallotment.pertinency === "moderatelyPertinent" && committeeValue.moderatelyPertinent?.length > 0) {
+                                                            return committeeValue.moderatelyPertinent.map((country, index) => (
+                                                                <option key={index} value={country}>
+                                                                    {country}
+                                                                </option>
+                                                            ));
+                                                        } else if (reallotment.pertinency === "mostPertinent" && committeeValue.mostPertinent?.length > 0) {
+                                                            return committeeValue.mostPertinent.map((country, index) => (
+                                                                <option key={index} value={country}>
+                                                                    {country}
+                                                                </option>
+                                                            ));
+                                                        }
+                                                    }
+                                                    return [];
+                                                })
+                                            }
+                                        </select>
+                                    </label>
+                                </article>
+                            </aside>
+                            <aside className='flex flex-col md:flex-row gap-2 w-full items-center'>
+                                <button onClick={() => handleReallotDelegate("")} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 md:w-[50%] w-full'>
+                                    Reallot
+                                </button>
+                                <button onClick={reallotAndEmail} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 md:w-[50%] w-full'>
+                                    Reallot and Send Mail
+                                </button>
+                                <button ref={closeRef} onClick={() => close()} className='bg-allotrix-std hidden rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                                    Close
+                                </button>
+                            </aside>
+                        </div>
+                    )
+                }
+            </Popup>
+        </>
+    );
+}
+
+export default ReallotDialogBox;
