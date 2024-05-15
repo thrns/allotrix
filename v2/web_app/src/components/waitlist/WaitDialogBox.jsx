@@ -120,3 +120,125 @@ const WaitDialogBox = ({ delegate, delegateIndex }) => {
             setLoading(false);
         }
     }
+
+    useEffect(() => {
+        if (isPopupOpen) {
+            fetchSheetData();
+            fetchAllotmentMatrix();
+            setAllotment({ pertinency: "", committee: "", country: "" });
+        }
+    }, [isPopupOpen]);
+
+    useEffect(() => {
+        setAllotment(prevState => ({
+            ...prevState,
+            country: ""
+        }));
+    }, [allotment.pertinency, allotment.committee]);
+
+    return (
+        <Popup 
+            overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} 
+            trigger={
+                <button className='bg-allotrix-std py-1 w-full md:w-[35%] rounded-md border border-allotrix-std' onClick={() => setIsPopupOpen(true)}>
+                    Make Allotment
+                </button>
+            } 
+            modal 
+            nested
+            onClose={() => setIsPopupOpen(false)}
+        >
+            {
+                (close) => (
+                    <div className='md:min-w-[700px] font-allotrix-font bg-[#232323] text-[white] rounded-lg hover:cursor-pointer border-[1px] flex flex-col items-center border-solid border-allotrix-std py-4 px-10'>
+                        <h2 className='text-center font-bold text-2xl my-3'>
+                            Make Allotment
+                        </h2>
+                        <section className='my-7 w-full flex flex-col gap-3'>
+                            <aside className='w-full flex items-center gap-2'>
+                                <label className='flex flex-col gap-1 w-[65%]'>
+                                    <p>Delegate Name</p>
+                                    <input value={delegate[1] === "" ? delegate[0]: `${delegate[0]} and ${delegate[1]}`} disabled className='px-2 py-1 border-none outline-none rounded-md text-[black]' type="text" />
+                                </label>
+                                <label className='flex flex-col gap-1 w-[35%]'>
+                                    <p>Original Pertinency</p>
+                                    <input value={delegate[8]} disabled className='px-2 py-1 border-none outline-none rounded-md text-[black]' type="text" />
+                                </label>
+                            </aside>
+                            <label className='flex flex-col gap-1 w-full'>
+                                <p>Pertinency</p>
+                                <select name="pertinency" value={allotment.pertinency} onChange={handleSelectChange} className='px-2 py-1 border-none outline-none rounded-md text-[black]'>
+                                    <option value="" disabled>Select Pertinency</option>
+                                    <option value="leastPertinent">leastPertinent</option>
+                                    <option value="moderatelyPertinent">moderatelyPertinent</option>
+                                    <option value="mostPertinent">mostPertinent</option>
+                                </select>
+                            </label>
+                            <label className='flex flex-col gap-1 w-full'>
+                                <p>Committee</p>
+                                <select name="committee" value={allotment.committee} onChange={handleSelectChange} className='px-2 py-1 border-none outline-none rounded-md text-[black]'>
+                                    <option value="" disabled>Select Committee</option>
+                                    {
+                                        allotmentMatrix.map((committee, index) => (
+                                            <option key={index} value={committee.committeeName} className={`${delegate[1] === "" && committee.committeeName.toLowerCase().includes('double') && 'hidden'} ${delegate[1] !== "" && !committee.committeeName.toLowerCase().includes('double') && 'hidden'}`}>
+                                                {committee.committeeName}
+                                            </option>
+                                        ))
+                                    }
+                                </select>
+                            </label>
+                            <label className='flex flex-col gap-1 w-full'>
+                                <p>Country</p>
+                                <select
+                                    name="country"
+                                    value={allotment.country}
+                                    onChange={handleSelectChange}
+                                    className='px-2 py-1 w-full border-none outline-none rounded-md text-[black]'
+                                >
+                                    <option value="" disabled>Select Country</option>
+                                    {allotmentMatrix.flatMap((committee) => {
+                                        if (committee.committeeName === allotment.committee) {
+                                            if (allotment.pertinency === "leastPertinent" && committee.leastPertinent && committee.leastPertinent.length > 0) {
+                                                return committee.leastPertinent.map((country, index) => (
+                                                    <option key={index} value={country}>
+                                                        {country}
+                                                    </option>
+                                                ));
+                                            } else if (allotment.pertinency === "moderatelyPertinent" && committee.moderatelyPertinent && committee.moderatelyPertinent.length > 0) {
+                                                return committee.moderatelyPertinent.map((country, index) => (
+                                                    <option key={index} value={country}>
+                                                        {country}
+                                                    </option>
+                                                ));
+                                            } else if (allotment.pertinency === "mostPertinent" && committee.mostPertinent && committee.mostPertinent.length > 0) {
+                                                return committee.mostPertinent.map((country, index) => (
+                                                    <option key={index} value={country}>
+                                                        {country}
+                                                    </option>
+                                                ));
+                                            }
+                                        }
+                                        return [];
+                                    })}
+                                </select>
+                            </label>
+                            <aside className='flex gap-2 w-full items-center'>
+                                <button onClick={() => handleAllotDelegate("")} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                                    Allot
+                                </button>
+                                <button onClick={allotAndEmail} className='bg-allotrix-std rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                                    Allot and Send Mail
+                                </button>
+                                <button ref={closeRef} onClick={() => close()} className='bg-allotrix-std hidden rounded-md px-6 py-2 mx-auto mt-6 w-[50%]'>
+                                    Close
+                                </button>
+                            </aside>
+                        </section>
+                    </div>
+                )
+            }
+        </Popup>
+    )
+}
+
+export default WaitDialogBox;
