@@ -57,3 +57,61 @@ const Agenda = () => {
             Set Agenda
             <span data-tooltip-id='agenda-tip' className="text-2xl cursor-pointer">
               <IoHelpCircle />
+            </span>
+            <Tooltip id='agenda-tip' place='right' effect='solid' variant='light' content={<TipContent title={'Agenda'} message={'Our algorithm understands the agenda you provide to allocate delegates. Please ensure you expand any abbreviations.'} />} />
+          </h3>
+        </nav>
+        <article  className='p-4'>
+        {comNames.map((comName, index) => (
+          <div key={index} className="text-[white]">
+            {console.log(comName)}
+            <label className="block mb-4 ">
+              <h3 className="flex gap-2">
+                {comName}
+                <span data-tooltip-id={`${comName}-tip`} className="text-xl self-center cursor-pointer">
+                  <IoHelpCircle />
+                </span>
+                <Tooltip id={`${comName}-tip`} place='right' effect='solid' variant='light' content={<TipContent title={`${comName} Agenda`} />} />
+              </h3>
+              <textarea
+                className="resize-none text-[#000] block w-full border border-gray-300 rounded-md p-2"
+                rows="1"
+                onChange={(e) => {
+                  handleAgendaChange(e);
+                  handleHeight(e);
+                }}
+                value={agendas[comName]}
+                placeholder="Enter committee Agenda"
+                name={comName}
+              ></textarea>
+            </label>
+          
+          </div>
+        ))}
+          <p className='text-allotrix-std text-sm mt-1'>
+                        {errors.agendaError}
+                    </p>
+                  </article>
+
+      </section>
+
+      <div className="justify-end flex items-center gap-3 ">
+        <button
+          onClick={prevStep}
+          className="text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95"
+        >
+          <FaArrowLeft /> Prev
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95"
+        >
+          Next <FaArrowRight />
+        </button>
+      </div>
+    </main>
+  );
+};
+
+export default Agenda;
