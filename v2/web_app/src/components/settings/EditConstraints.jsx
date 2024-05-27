@@ -66,3 +66,70 @@ const EditConstraints = () => {
                     });
                 }
             } catch (error) {
+                console.error('Error fetching constraints:', error);
+            }
+        }
+
+        if(user) {
+            fetchConstraints();
+        }
+    }, [user]);
+
+    return (
+        <Popup contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}} overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} trigger={<button className='bg-[#313236] border border-[#313236] hover:border-allotrix-std rounded-lg px-4 py-1 w-[100px] ml-10'>
+            Edit
+        </button>} modal nested>
+            {
+                (close) => (
+                    <div className='min-w-[700px] font-allotrix-font bg-[#232323] text-[white] rounded-lg hover:cursor-pointer border-[1px] flex flex-col items-center border-solid border-allotrix-std py-4 px-10'>
+                        <h2 className='text-center font-bold text-2xl my-3'>
+                            Edit Constraints
+                        </h2>
+                        <div className='px-5 py-6'>
+                            <article className='flex items-center gap-6 mt-7 w-full'>
+                                <h3 className='w-[50%] text-xl text-[white]'>
+                                    Most Pertinent
+                                </h3>
+                                <h4 className='w-[10%] text-xl text-[white]'>
+                                    -&gt;
+                                </h4>
+                                <input name='mostPertinent' className='border-none text-[black] w-[40%] outline-none text-lg px-2 py-[8px] rounded-md' onChange={handleInputChange} value={pertinency.mostPertinent} placeholder={'0'} type="text" />
+                            </article>
+                            <article className='flex items-center gap-6 mt-7 w-full'>
+                                <h3 className='w-[50%] text-xl text-[white]'>
+                                    Moderately Pertinent
+                                </h3>
+                                <h4 className='w-[10%] text-xl text-[white]'>
+                                    -&gt;
+                                </h4>
+                                <input name='moderatelyPertinent' className='border-none text-[black] w-[40%] outline-none text-lg px-2 py-[8px] rounded-md' onChange={handleInputChange} value={pertinency.moderatelyPertinent} placeholder={'0'} type="text" />
+                            </article>
+                            <article className='flex items-center gap-6 mt-7 w-full'>
+                                <h3 className='w-[50%] text-xl text-[white]'>
+                                    Least Pertinent
+                                </h3>
+                                <h4 className='w-[10%] text-xl text-[white]'>
+                                    -&gt;
+                                </h4>
+                                <input name='leastPertinent' className='border-none text-[black] w-[40%] outline-none text-lg px-2 py-[8px] rounded-md' onChange={handleInputChange} value={pertinency.leastPertinent} placeholder={'0'} type="text" />
+                            </article>
+                        </div>
+                        <aside className='flex w-[90%] gap-4 items-center'>
+                            <button ref={closeRef} onClick={() => close()} className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 my-5'>
+                                Cancel
+                            </button>
+                            <button onClick={updateConstraints} className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 my-5'>
+                                Update
+                            </button>
+                        </aside>
+                        <h4 className='p-2 border-2 border-allotrix-std rounded-lg border-l-[22px] my-9'>
+                            <strong>Note: </strong>It may take sometime for your profile to reflect changes
+                        </h4>
+                    </div>
+                )
+            }
+        </Popup>
+    )
+}
+
+export default EditConstraints;
