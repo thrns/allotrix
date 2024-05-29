@@ -158,3 +158,163 @@ console.log(setup)
       const handleReAllotmentEmailSubjectInput =(e)=>{
         setReAllotmentEmailSubject(e.target.value)
       }
+
+  return (
+    <main>
+            <section className='border-2 border-allotrix-std rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                    <h3 className='flex items-center gap-1'>
+                        Official email for allotment updates
+                        <span data-tooltip-id='emailId-tip' className='text-2xl cursor-pointer'>
+                            <IoHelpCircle />
+                        </span>
+                        <Tooltip id='emailId-tip' place='right' effect='solid' variant='light' content={<TipContent title={'Allotment email'} message={"This email will be CCed on every allotment/reallotment email sent from Allotrix. You will also receive all reallotment requests at this email."} />} />
+                    </h3>
+                </nav>
+                <div className='px-5 py-6'>
+                    <article className='flex items-center gap-3'>
+                        <input  onChange={handleEmailInput} value={email} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="email" placeholder="Enter Email ID here" />
+                       
+                        
+                    </article>
+                    <p className={ 'text-allotrix-std text-sm mt-1'}>
+                        {errors.emailError}
+
+                    </p>
+                </div>
+            </section>
+
+            {/*Allotment email subject*/}
+            <section className='border-2 border-allotrix-std mt-12 rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                        <h3 className='flex items-center gap-1'>
+                            Email Subject for allotment email
+                            <span data-tooltip-id='allot-sub-tip' className='text-2xl cursor-pointer'>
+                                <IoHelpCircle />
+                            </span>
+                            <Tooltip id='allot-sub-tip' place='right' effect='solid' variant='light' content={<TipContent message={"This subject will be used for allotment emails."} />} />
+                        </h3>
+                    </nav>
+                    <div className='px-5 py-6'>
+                        <article className='flex items-center gap-3'>
+                            <input onChange={handleAllotmentEmailSubjectInput} value={allotmentEmailSubject} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="text" placeholder="Enter Allotment Subject" />
+                        
+                            
+                        </article>
+                        <p className={ 'text-allotrix-std text-sm mt-1'}>
+                            {errors.subjectError}
+                        </p>
+                    </div>
+
+            </section>
+            {/*Allotment email subject*/}
+
+            <section className='border-2 border-allotrix-std mt-12 rounded-md font-allotrix-font'>
+                <nav className='text-lg font-allotrix-font px-4 py-2 rounded-md border-b-2 border-allotrix-std bg-[#242529] text-[white]'>
+                        <h3 className='flex items-center gap-1'>
+                            Email Subject for Re-allotment email
+                            <span data-tooltip-id='re-allot-sub-tip' className='text-2xl cursor-pointer'>
+                                <IoHelpCircle />
+                            </span>
+                            <Tooltip id='re-allot-sub-tip' place='right' effect='solid' variant='light' content={<TipContent message={"This subject will be used for re-allotment emails. We suggest adding 'RE:' before your subject"} />} />
+                        </h3>
+                    </nav>
+                    <div className='px-5 py-6'>
+                        <article className='flex items-center gap-3'>
+                            <input onChange={handleReAllotmentEmailSubjectInput} value={reAllotmentEmailSubject} className='w-full border-none outline-none text-lg px-2 py-[8px] rounded-md' type="text" placeholder="RE: Enter Reallotment Subject" />
+                        
+                            
+                        </article>
+                        <p className={ 'text-allotrix-std text-sm mt-1'}>
+                            {errors.subjectError}
+                        </p>
+                    </div>
+
+            </section>
+
+            <section className={`border-2 ${chosenAllotmentEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} mt-12 rounded-md font-allotrix-font`}>
+
+                <nav className={`text-lg flex justify-between font-allotrix-font px-4 py-2 rounded-md bg-[#242529] text-[white]`}>
+                        <h3 className='flex items-center gap-1'>
+                            Your default email template for allotments
+                            <span data-tooltip-id='allot-temp-tip' className='text-2xl cursor-pointer'>
+                                <IoHelpCircle />
+                            </span>
+                            <Tooltip id='allot-temp-tip' place='right' effect='solid' variant='light' content={<TipContent message={"This email template will be used as the body for allotment emails"} />} />
+                        </h3>
+                        <button onClick={toggleAllotmentPopup} className={`text-sm rounded-lg border ${chosenAllotmentEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} bg-allotrix-setup p-2`}>
+                        {chosenAllotmentEmailTemplate !== "" ? (allotmentTemplateNames[currentAllotmentTemplateNameIndex] && allotmentTemplateNames[currentAllotmentTemplateNameIndex].length > 25 ? allotmentTemplateNames[currentAllotmentTemplateNameIndex].substring(0, 25) + "..." : allotmentTemplateNames[currentAllotmentTemplateNameIndex]) : "Choose a template"}
+                        </button>
+                </nav>
+                <div className={`${allotmentPopupVisible ? 'visible' : 'hidden'} flex flex-col justify-center align-center gap-2 p-4 text-[#fff]`}>
+                    
+                    <div className='flex gap-2 justify-center text-xl'>
+                        <button onClick={handleAllotmentLeftButtonClick}><FaArrowLeft/></button>
+                        <h3>{allotmentTemplateNames[currentAllotmentTemplateNameIndex]}</h3>
+                        <button onClick={handleAllotmentRightButtonClick}><FaArrowRight/></button>
+                    </div>
+                    <iframe className='min-h-[25em] h-fit w-full bg-allotrix-bg' srcDoc={allotrixAllotmentEmailTemplates[allotmentTemplateNames[currentAllotmentTemplateNameIndex]]}/>
+                    <div className='flex justify-between align-center'>
+                        <h1>Choose an allotment template</h1>
+                        <button onClick={handleAllotmentChoice} className='text-sm rounded-lg border border-[green] bg-allotrix-setup p-2'>Choose</button>
+                    </div>
+                    
+                </div >
+                <p className={ 'text-allotrix-std text-sm mt-1 ml-4'}>
+                            {errors.allotmentTemplateError}
+                        </p>
+            </section>
+            {/* re allotment email temp */}
+            <section className={`border-2 ${chosenReAllotmentEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} mt-12 rounded-md font-allotrix-font`}>
+
+                <nav className={`text-lg flex justify-between font-allotrix-font px-4 py-2 rounded-md bg-[#242529] text-[white]`}>
+                        <h3 className='flex items-center gap-1'>
+                            Your default email template for re-allotments
+                            <span data-tooltip-id='re-allot-temp-tip' className='text-2xl cursor-pointer'>
+                                <IoHelpCircle />
+                            </span>
+                            <Tooltip id='re-allot-temp-tip' place='right' effect='solid' variant='light' content={<TipContent message={"This email template will be used as the body for re-allotment emails"} />} />
+                        </h3>
+                        <button onClick={toggleReAllotmentPopup} className={`text-sm rounded-lg border ${chosenReAllotmentEmailTemplate=="" ? 'border-allotrix-std' : 'border-[green]'} bg-allotrix-setup p-2`}>
+                        {chosenReAllotmentEmailTemplate !== "" ? (reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex] && reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex].length > 25 ? reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex].substring(0, 25) + "..." : reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex]) : "Choose a template"}
+                        </button>
+                </nav>
+                <div className={`${reAllotmentPopupVisible ? 'visible' : 'hidden'} flex flex-col justify-center align-center gap-2 p-4 text-[#fff]`}>
+                    
+                    <div className='flex gap-2 justify-center text-xl'>
+                        <button onClick={handleReAllotmentLeftButtonClick}><FaArrowLeft/></button>
+                        <h3>{reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex]}</h3>
+                        <button onClick={handleReAllotmentRightButtonClick}><FaArrowRight/></button>
+                    </div>
+                    <iframe className='min-h-[25em] h-fit w-full bg-allotrix-bg' srcDoc={allotrixReAllotmentEmailTemplates[reAllotmentTemplateNames[currentReAllotmentTemplateNameIndex]]}/>
+                    <div className='flex justify-between align-center'>
+                        <h1>Choose a Re-allotment template</h1>
+                        <button onClick={handleReAllotmentChoice} className='text-sm rounded-lg border border-[green] bg-allotrix-setup p-2'>Choose</button>
+                    </div>
+                    
+                </div >
+                <p className={ 'text-allotrix-std text-sm mt-1 ml-4'}>
+                            {errors.reAllotmentTemplateError}
+                        </p>
+            </section>
+
+            <section>
+            <div className='justify-end flex items-center gap-3 '>
+       
+                <button onClick = {prevStep} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                <FaArrowLeft /> Prev
+                </button>
+
+                <button onClick = {handleFormSubmit} className='text-lg text-[white] flex items-center gap-3 rounded-lg border-2 border-allotrix-std bg-allotrix-setup py-1 px-5 mt-5 active:scale-95' >
+                Next <FaArrowRight />
+                </button>
+
+            </div>
+
+            </section>
+
+        </main>
+  )
+}
+
+export default EmailPref
