@@ -72,3 +72,76 @@ const FinishingPage = () => {
                   const matrixSheetUrl = matrixResponse.data.matrixSheetUrl
                   const allotmentSheetUrl = matrixResponse.data.allotmentSheetUrl
 
+                await writeSetUpDataFirestore(uid, matrixSheetUrl, allotmentSheetUrl, chosenAllotmentEmailTemplate, chosenReAllotmentEmailTemplate, spreadsheetID, email, automationPreference);
+
+                await writeSetUpDataToRealDb(uid, displayName, photo);
+
+                toast.custom((t) => (
+                    <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}>
+                        <ToastMessage title={'Success!'} message={`Setup completed successfully.`} error={false} />
+                    </div>
+                ));
+
+                addLog("Setup Completed");
+
+            } catch (error) {
+                toast.custom((t) => (
+                    <div className={`${t.visible ? 'animate-enter' : 'animate-leave'} bg-[black] w-[420px] px-4 py-2 border border-allotrix-std rounded-md`}>
+                        <ToastMessage title={'Oops!'} message={`Setup failed.`} error={true} />
+                    </div>
+                ));
+            } finally {
+                setUploading(false);
+                navigate("/dashboard");
+            }
+        };
+
+        if (!hasEffectRun.current) {
+            finishSetup();
+            hasEffectRun.current = true; 
+        }
+    }, []); 
+
+    return (
+        <>
+            {
+                uploading && (
+                    <div className="fixed top-0 left-0 w-full h-full flex flex-col gap-8 items-center justify-center bg-[black] bg-opacity-75 z-50">
+                        <div className="ease-linear rounded-full border-8 border-t-8 border-t-allotrix-std border-gray-200 h-12 w-12 animate-spin" />
+                        <h2 className='text-4xl text-[white]'>
+                            Finishing Setup...
+                        </h2>
+                        <aside className='flex flex-col gap-3 items-start mt-24'>
+                            <div className='text-xl flex gap-4 items-center'>
+                                <div className="loader-container">
+                                    {step > 0 ? <FaCheck className='h-[24px] w-[24px] rounded-full text-sm bg-[#EF4036] text-[white] p-[5px]' /> : <div className="loader" />}
+                                </div>
+                                <p className='text-[white]'>
+                                    Connecting to sheets...
+                                </p>
+                            </div>
+                            <div className='text-xl flex gap-4 items-center'>
+                                <div className="loader-container">
+                                    {step > 1 ? <FaCheck className='h-[24px] w-[24px] rounded-full text-sm bg-[#EF4036] text-[white] p-[5px]' /> : <div className="loader" />}
+                                </div>
+                                <p className='text-[white]'>
+                                    Organizing country matrix...
+                                </p>
+                            </div>
+                            <div className='text-xl flex gap-4 items-center'>
+                                <div className="loader-container">
+                                    {step > 2 ? <FaCheck className='h-[24px] w-[24px] rounded-full text-sm bg-[#EF4036] text-[white] p-[5px]' /> : <div className="loader" />}
+                                </div>
+                                <p className='text-[white]'>
+                                    Loading Dashboard...
+                                </p>
+                            </div>
+                        </aside>
+                    </div>
+                )
+            }
+        </>
+    );
+};
+
+export default FinishingPage;
