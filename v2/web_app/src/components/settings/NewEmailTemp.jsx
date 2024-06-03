@@ -71,3 +71,76 @@ const NewEmailTemp = ({ reallotment }) => {
     const handlePrev = () => {
         if (currentIndex > 0) {
             setCurrentIndex(currentIndex - 1);
+            setSelectedTemp(null);
+        }
+    };
+
+    return (
+        <Popup contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}} overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} trigger={<button className='bg-[#313236] border border-[#313236] hover:border-allotrix-std rounded-lg px-4 py-1 w-[100px] ml-10'>
+            Choose
+        </button>} modal nested>
+            {
+                (close) => (
+                    <div className='min-w-[740px] max-h-[550px] font-allotrix-font bg-[#232323] text-[white] rounded-lg hover:cursor-pointer border-[1px] flex flex-col items-center border-solid border-allotrix-std py-4 px-10 overflow-y-auto '>
+                        <h2 className='text-center font-bold text-2xl my-3'>
+                            {
+                                reallotment ? (
+                                    <>Select New Reallotment Email Template</>
+                                ) : (
+                                    <>Select New Allotment Email Template</>
+                                )
+                            }
+                        </h2>
+                        <section className='flex flex-col w-full justify-center align-center gap-2 p-4 text-[#fff]'>
+                            <div className='flex gap-2 w-full justify-between text-xl'>
+                                <button onClick={handlePrev}>
+                                    <FaArrowLeft />
+                                </button>
+                                <h3>{currentKey}</h3>
+                                <button onClick={handleNext}>
+                                    <FaArrowRight />
+                                </button>
+                            </div>
+                            <iframe className='min-h-[25em] h-fit w-full bg-allotrix-bg' srcDoc={currentValue} />
+                            <div className='flex justify-between align-center'>
+                                <h3 className='text-md p-2'>
+                                    {
+                                        reallotment ? (
+                                            <>Choose a reallotment email template</>
+                                        ) : (
+                                            <>Choose an allotment email template</>
+                                        )
+                                    }
+                                </h3>
+                                <button onClick={() => setSelectedTemp(currentValue)} className={`${selectedTemp ? 'bg-[green]': 'bg-allotrix-std'} rounded-lg px-8 py-1`}>
+                                    {
+                                        selectedTemp ? (
+                                            <FaCheck />
+                                        ) : (
+                                            <>
+                                                Select
+                                            </>
+                                        )
+                                    }
+                                </button>
+                            </div>
+                        </section>
+                        <aside className='flex w-[90%] gap-4 items-center px-3'>
+                            <button ref={closeRef} onClick={() => {close(); setSelectedTemp(null)}} className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 my-5'>
+                                Cancel
+                            </button>
+                            <button onClick={updateEmailTemplate} className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 my-5'>
+                                Update
+                            </button>
+                        </aside>
+                        <h4 className='p-2 border-2 border-allotrix-std rounded-lg border-l-[22px] my-9'>
+                            <strong>Note: </strong>It may take sometime for your profile to reflect changes
+                        </h4>
+                    </div>
+                )
+            }
+        </Popup>
+    )
+}
+
+export default NewEmailTemp;
