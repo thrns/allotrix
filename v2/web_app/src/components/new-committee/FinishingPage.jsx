@@ -60,3 +60,65 @@ const FinishingPage = () => {
             matrixSpreadsheetLink: allotrixUser.matrixSpreadsheet,
             allotmentSpreadsheetLink: allotrixUser.allotmentMatrixSpreadsheet,
           }
+        );
+
+        fetchCommitteeMatrix()
+
+
+        addLog("Setup Completed");
+        setCommittees([
+          {
+            name: "",
+            delegation: "Single Delegation",
+            members: "",
+          },
+        ]);
+
+        toast.custom((t) => (
+          <div
+            className={`${
+              t.visible ? "animate-enter" : "animate-leave"
+            } bg-[black] w-[420px] px-4 py-2 border border-[green] rounded-md`}
+          >
+            <ToastMessage
+              title={"Success!"}
+              message={"New Committee(s) added successfully"}
+              error={false}
+            />
+          </div>
+        ));
+      } catch (error) {
+        // Add more detailed error logging
+        console.error("Error details:", error.response?.data || error.message);
+        toast.custom((t) => (
+          <div
+            className={`${
+              t.visible ? "animate-enter" : "animate-leave"
+            } bg-[black] w-[420px] px-4 py-2 border border-allotrix-std rounded-md`}
+          >
+            <ToastMessage
+              title={"Oops!"}
+              message={
+                error.response?.data?.message || "Failed to add new committee(s)"
+              }
+              error={true}
+            />
+          </div>
+        ));
+      } finally {
+        setUploading(false);
+        setCurrentStep(0);
+        navigate("/dashboard");
+      }
+    };
+
+    if (!hasEffectRun.current) {
+      finishSetup();
+      hasEffectRun.current = true;
+    }
+  }, []);
+
+  return <>{uploading && <Loader />}</>;
+};
+
+export default FinishingPage;
