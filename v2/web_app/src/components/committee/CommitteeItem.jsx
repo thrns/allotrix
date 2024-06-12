@@ -24,3 +24,29 @@ const CommitteeItem = ({ name, size, removeCommittee, setRemoveCommittee }) => {
                 overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} 
                 trigger={<button className='text-2xl p-1 rounded-lg bg-allotrix-std'>
                   <AiFillDelete />
+                </button>} 
+                modal 
+                nested
+              >
+                {
+                  (close) => (
+                    <Confirmation 
+                      title={'Are you sure you want to remove this committee?'} 
+                      onNo={() => close()} 
+                      onYes={() => {
+                        deleteCommittee(name);
+                        close(); // Close the popup here directly
+                        setRemoveCommittee(false);
+                      }} 
+                    />
+                  )
+                }
+              </Popup>
+            )
+          }
+        </article>
+    </article>
+  )
+}
+
+export default CommitteeItem;
