@@ -52,3 +52,56 @@ const AddNewCountries = ({ committeeName }) => {
                                     className='resize-none text-[#000] block w-full border-none rounded-md p-2 outline-none'
                                     rows="1"
                                     value={mostPertinent}
+                                    onChange={(e) => setMostPertinent(e.target.value)}
+                                    placeholder='Countries separated by commas'
+                                />
+                            </label>
+                            <label className="block mb-4">
+                                <h3 className='flex gap-2 items-center mb-1 text-lg'>
+                                    Moderately Pertinent
+                                    <span className='text-xl self-center'>
+                                        <IoHelpCircle />
+                                    </span>
+                                </h3>
+                                <textarea
+                                    className='resize-none text-[#000] block w-full border-none rounded-md p-2 outline-none'
+                                    rows="1"
+                                    value={moderatelyPertinent}
+                                    onChange={(e) => setModeratelyPertinent(e.target.value)}
+                                    placeholder='Countries separated by commas'
+                                />
+                            </label>
+                            <label className="block mb-4">
+                                <h3 className='flex gap-2 items-center mb-1 text-lg'>
+                                    Least Pertinent
+                                    <span className='text-xl self-center'>
+                                        <IoHelpCircle />
+                                    </span>
+                                </h3>
+                                <textarea
+                                    className='resize-none text-[#000] block w-full border-none rounded-md p-2 outline-none'
+                                    rows="1"
+                                    value={leastPertinent}
+                                    onChange={(e) => setLeastPertinent(e.target.value)}
+                                    placeholder='Countries separated by commas'
+                                />
+                            </label>
+                            <aside className='flex w-[90%] gap-4 items-center px-3 mx-auto'>
+                                <button ref={closeRef} onClick={() => close()} className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 mt-5'>
+                                    Cancel
+                                </button>
+                                <Popup contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}} overlayStyle={{background: 'rgba(0, 0, 0, .2)'}} trigger={<button className='bg-allotrix-std w-[50%] rounded-lg px-8 py-2 mt-5'>
+                                    Add
+                                </button>} modal nested>
+                                    <Confirmation title={"Are you sure about adding these countries?"} onYes={handleAddCountries} onNo={() => close()} />
+                                </Popup>
+                            </aside>
+                        </div>
+                    </article>
+                )
+            }
+        </Popup>
+    )
+}
+
+export default AddNewCountries;
