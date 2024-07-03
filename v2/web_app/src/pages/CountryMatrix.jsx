@@ -106,3 +106,110 @@ const CountryMatrix = ({ openSidebar, setOpenSidebar }) => {
         {
           removeCountries && (
             <div className="bg-[#242529] md:rounded-full rounded-md py-2 px-7 flex flex-col md:flex-row gap-3 items-center justify-between">
+              <div className="flex items-center">
+                {selectedCountries.length > 0 && (
+                  <FaTimes onClick={clearSelection} className="mr-2 cursor-pointer" />
+                )}
+                <h4 className="text-xl">
+                  {selectedCountries.length > 0 ? `${selectedCountries.length} ${selectedCountries.length > 1 ? 'countries' : 'country'} selected` : 'Select Countries'}
+                </h4>
+              </div>
+              {selectedCountries.length > 0 && (
+                <Popup contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}} overlayStyle={{background: 'rgba(0, 0, 0, .5)'}} trigger={<button className="text-lg px-8 py-1 bg-allotrix-std rounded-lg">
+                  Delete
+                </button>} modal nested>
+                  {
+                    (close) => (
+                      <Confirmation title={"Are you sure of deleting these countries"} onYes={() => {deleteCountries(committeeName, selectedCountries); setRemoveCountries(false); setSelectedCountries([]);}} onNo={() => close()} />
+                    )
+                  } 
+                </Popup>
+              )}
+            </div>
+          )
+        }
+        <div className="grid md:grid-cols-3 grid-cols-1 gap-4 md:p-10 p-3 rounded-lg bg-[#18191B]">
+          <article className="flex flex-col gap-4">
+            <h2 className="text-center text-xl">
+              Most Pertinent
+            </h2>
+            {
+              filteredMostPertCountries.map(([key, country], index) => (
+                <div key={index} onClick={() => handleSelectCountry(country)} className={`bg-[#232323] ${removeCountries && selectedCountries.includes(country) && "opacity-35"} relative ${removeCountries && 'cursor-pointer'} p-6 min-w-[190px] rounded-lg flex justify-center items-center border border-allotrix-std`}>
+                  {
+                    removeCountries && (
+                      <aside onClick={() => handleSelectCountry(country)} className={`absolute cursor-pointer top-2 right-2 rounded-sm p-[2px] ${selectedCountries.includes(country) ? "bg-allotrix-std": "bg-[white]"}`}>
+                        <FaCheck className="text-[12px]" />
+                      </aside>
+                    )
+                  }
+                  <span className="text-allotrix-text py-1 px-3 m-1 rounded font-bold overflow-hidden text-ellipsis whitespace-nowrap">
+                    {country}
+                  </span>
+                </div>
+              ))
+            }
+          </article>
+          <article className="flex flex-col gap-4">
+            <h2 className="text-center text-xl">
+              Moderately Pertinent
+            </h2>
+            {
+              filteredModPertCountries.map(([key, country], index) => (
+                <div key={index} onClick={() => handleSelectCountry(country)} className={`bg-[#232323] ${removeCountries && selectedCountries.includes(country) && "opacity-35"} relative p-6 ${removeCountries && 'cursor-pointer'} min-w-[190px] rounded-lg flex justify-center items-center border border-allotrix-std`}>
+                  {
+                    removeCountries && (
+                      <aside onClick={() => handleSelectCountry(country)} className={`absolute cursor-pointer top-2 right-2 rounded-sm p-[2px] ${selectedCountries.includes(country) ? "bg-allotrix-std": "bg-[white]"}`}>
+                        <FaCheck className="text-[12px]" />
+                      </aside>
+                    )
+                  }
+                  <span className="text-allotrix-text py-1 px-3 m-1 rounded font-bold overflow-hidden text-ellipsis whitespace-nowrap">
+                    {country}
+                  </span>
+                </div>
+              ))
+            }
+          </article>
+          <article className="flex flex-col gap-4">
+            <h2 className="text-center text-xl">
+              Least Pertinent
+            </h2>
+            {
+              filteredLeastPertCountries.map(([key, country], index) => (
+                <div key={index} onClick={() => handleSelectCountry(country)} className={`bg-[#232323] ${removeCountries && selectedCountries.includes(country) && "opacity-35"} relative p-6 min-w-[190px] ${removeCountries && 'cursor-pointer'} rounded-lg flex justify-center items-center border border-allotrix-std`}>
+                  {
+                    removeCountries && (
+                      <aside onClick={() => handleSelectCountry(country)} className={`absolute cursor-pointer top-2 right-2 rounded-sm p-[2px] ${selectedCountries.includes(country) ? "bg-allotrix-std": "bg-[white]"}`}>
+                        <FaCheck className="text-[12px]" />
+                      </aside>
+                    )
+                  }
+                  <span className="text-allotrix-text py-1 px-3 m-1 rounded font-bold overflow-hidden text-ellipsis whitespace-nowrap">
+                    {country}
+                  </span>
+                </div>
+              ))
+            }
+          </article>
+        </div>
+        {
+          filteredLeastPertCountries.length === 0 && filteredModPertCountries.length === 0 && filteredMostPertCountries.length === 0 && searchTerm && (
+            <h2 className='text-center text-[gray]'>
+              Countries of name <strong>"{searchTerm}"</strong> not found
+            </h2>
+          )
+        }
+        {
+          filteredLeastPertCountries.length === 0 && filteredModPertCountries.length === 0 && filteredMostPertCountries.length === 0 && !searchTerm && (
+            <h2 className='text-center text-[gray]'>
+              Fetching Countries...
+            </h2>
+          )
+        }
+      </section>
+    </main>
+  );
+};
+
+export default CountryMatrix;
