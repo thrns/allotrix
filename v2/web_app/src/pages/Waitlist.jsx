@@ -42,3 +42,46 @@ const Waitlist = () => {
         delegate[2].toLowerCase().includes(searchTerm.toLowerCase()) ||
         delegate[3].toLowerCase().includes(searchTerm.toLowerCase())
       )
+    : waitlisted;
+
+    return (
+        <main className='bg-allotrix-setup font-allotrix-font min-h-[100vh] md:min-w-[667px] h-full w-full text-[white] overflow-y-scroll'>
+            {
+                loading && <Loader />
+            }
+            <section className="py-20 w-full md:px-8 px-3 flex flex-col gap-4">
+                <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+                <div className="flex flex-col md:p-10 p-3 gap-4 bg-[#18191B] rounded-lg">
+                    {
+                        waitlisted.map((delegate, index) => (
+                            <WaitDelegate key={index} delegate={delegate} delegateIndex={index + 2} searchTerm={searchTerm} />
+                        ))
+                    }
+                    {
+                        filteredDelegates.length === 0 && searchTerm && (
+                            <h2 className='text-center text-[gray]'>
+                                Delegates of name <strong>"{searchTerm}"</strong> not found
+                            </h2>
+                        )
+                    }
+                    {
+                        waitlisted.length === 0 && loading && (
+                            <h2 className='text-center text-[gray]'>
+                                Fetching Delegates...
+                            </h2>
+                        )
+                    }
+                    {
+                        waitlisted.length === 0 && !loading && (
+                            <h2 className='text-center text-[gray]'>
+                                No delegates in waitlist
+                            </h2>
+                        )
+                    }
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default Waitlist;
