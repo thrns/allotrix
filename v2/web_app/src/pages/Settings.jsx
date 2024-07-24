@@ -124,3 +124,128 @@ const Settings = () => {
                                         <button className={`rounded-xl border-none outline-none relative w-[50px] h-[25px] ${automaticEmails ? 'bg-allotrix-std' : 'bg-[#313236]'} transition-all duration-150 ease-out`}>
                                             <div className={`bg-[white] absolute ${automaticEmails ? 'right-0': 'left-0'} top-0 rounded-full h-[25px] w-[25px] transition-all duration-150 ease-out`} />
                                         </button>
+                                      } modal nested>
+                                        {
+                                          close => (
+                                            <BuyHigherPlan title={"Upgrade your plan now to access Email Automation"} onNo={() => close()} />
+                                          )
+                                        }
+                                      </Popup>
+                                ) : (
+                                    <button onClick={toggleEmailAutomation} className={`rounded-xl border-none outline-none relative w-[50px] h-[25px] ${automaticEmails ? 'bg-allotrix-std' : 'bg-[#313236]'} transition-all duration-150 ease-out`}>
+                                        <div className={`bg-[white] absolute ${automaticEmails ? 'right-0': 'left-0'} top-0 rounded-full h-[25px] w-[25px] transition-all duration-150 ease-out`} />
+                                    </button>
+                                )
+                            }
+                        </article>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <div>
+                                <h3 className='text-xl'>
+                                    Allotment Email ID
+                                </h3>
+                            </div>
+                            <AllotEmailID />
+                        </article>
+                    </aside>
+                    <aside className='flex flex-col md:flex-row items-center gap-4'>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <h3 className='text-xl'>
+                                Current Allotment Email UI
+                            </h3>
+                            <CurrentEmailTemp reallotment={false} />
+                        </article>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <h3 className='text-xl'>
+                                Current Re-allotment Email UI
+                            </h3>
+                            <CurrentEmailTemp reallotment={true} />
+                        </article>
+                    </aside>
+                    <aside className='flex flex-col md:flex-row items-center gap-4'>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <div>
+                                <h3 className='text-xl'>
+                                    Allotment Email subject
+                                </h3>
+                                <p className='text-[#6D6969] text-md'>
+                                    {allotrixUser?.AllotmentEmailSubject}
+                                </p>
+                            </div>
+                            <EmailSubject reallotment={false} />
+                        </article>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <div>
+                                <h3 className='text-xl'>
+                                    Re-allotment Email subject
+                                </h3>
+                                <p className='text-[#6D6969] text-md'>
+                                    {allotrixUser?.reAllotmentEmailSubject}
+                                </p>
+                            </div>
+                            <EmailSubject reallotment={true} />
+                        </article>
+                    </aside>
+                    <aside className='flex flex-col md:flex-row items-center gap-4'>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <h3 className='text-xl'>
+                                Change Allotment Email Template
+                            </h3>
+                            <NewEmailTemp reallotment={false} />
+                        </article>
+                        <article className='bg-[#242529] md:w-[50%] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                            <h3 className='text-xl'>
+                                Change Re-allotment Email Template
+                            </h3>
+                            <NewEmailTemp reallotment={true} />
+                        </article>
+                    </aside>
+                </div>
+                <div className='w-full flex flex-col gap-3 mt-4'>
+                    <h3 className='text-2xl mb-2'>
+                        Automation Preferences
+                    </h3>
+                    <article className='bg-[#242529] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                        <h3 className='text-xl'>
+                            Set new constraints
+                        </h3>
+                        <EditConstraints />
+                    </article>
+                    <article className='bg-[#242529] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                        <div>
+                            <h3 className='text-xl'>
+                                Allotment Strategy
+                            </h3>
+                            <p className='text-[#6D6969] text-md'>
+                                {allotrixUser.automationPreference}
+                            </p>
+                        </div>
+                        <AllotStrategy />
+                    </article>
+                </div>
+                <div className='w-full flex flex-col gap-3 mt-4'>
+                    <h3 className='text-2xl mb-2'>
+                        Contact Allotrix
+                    </h3>
+                    <article className='bg-[#242529] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                        <h3 className='text-xl'>
+                            Upgrade software
+                        </h3>
+                        <a href='mailto:allotrixapp@gmail.com?subject=Upgrade%20software' target='blank' className='bg-[#313236] border text-center border-[#313236] hover:border-allotrix-std rounded-lg px-4 py-1 w-[100px] ml-10'>
+                            Upgrade
+                        </a>
+                    </article>
+                    <article className='bg-[#242529] w-full border border-allotrix-std rounded-lg p-6 justify-between flex items-center'>
+                        <h3 className='text-xl'>
+                            Call a Founder
+                        </h3>
+                        <a href='https://allotrix.com/contact' target='blank' className='bg-[#313236] text-center border border-[#313236] hover:border-allotrix-std rounded-lg px-4 py-1 w-[100px] ml-10'>
+                            Call
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default Settings;
