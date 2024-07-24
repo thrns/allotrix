@@ -45,3 +45,49 @@ const EmailBuilderSidebar = ({ activeTab, setActiveTab, renderTabContent }) => {
             >
               Components
             </span>
+          </button>
+          <button
+            className={`flex items-center ${
+              isHovered ? 'justify-start' : 'justify-center'
+            } gap-2 p-2 rounded-lg hover:bg-[#AA362F] ${
+              activeTab === 'style' ? 'bg-allotrix-std' : 'bg-[#313236]'
+            } md:text-2xl w-full`}
+            onClick={() => setActiveTab('style')}
+          >
+            <AiOutlineSetting className="text-2xl" />
+            <span
+              className={`text-lg ${
+                isHovered ? 'inline-block' : 'hidden'
+              } transition-all duration-300 ease-in-out`}
+            >
+              Style
+            </span>
+          </button>
+          <button
+            className={`flex items-center ${
+              isHovered ? 'justify-start' : 'justify-center'
+            } gap-2 p-2 rounded-lg hover:bg-[#AA362F] ${
+              activeTab === 'actions' ? 'bg-allotrix-std' : 'bg-[#313236]'
+            } md:text-2xl w-full`}
+            onClick={() => setActiveTab('actions')}
+          >
+            <AiOutlineTool className="text-2xl" />
+            <span
+              className={`text-lg ${
+                isHovered ? 'inline-block' : 'hidden'
+              } transition-all duration-300 ease-in-out`}
+            >
+              Actions
+            </span>
+          </button>
+        </div>
+      ) : (
+        <div className="tab-content mt-4 flex flex-col gap-2">
+          {renderTabContent(isHovered)}
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default EmailBuilderSidebar;
