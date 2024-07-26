@@ -43,3 +43,48 @@ const EmailTemplateCard = ({ htmlContent, subscription, mySubscription }) => {
               onClick={() => {
                 setEditTemplate(htmlContent);
                 navigate("/emailbuilder");
+              }}
+            >
+              Edit
+            </button>
+          </>
+        )}
+      </div>
+
+      <Popup
+        contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}}
+        open={open}
+        closeOnDocumentClick
+        onClose={() => setOpen(false)}
+        overlayStyle={{ background: "rgba(0, 0, 0, .5)" }}
+        modal
+        nested
+      >
+        {(close) => (
+          <div className="min-w-[740px] max-h-[550px] font-allotrix-font bg-[#232323] text-[white] rounded-lg border-[1px] border-solid border-allotrix-std p-4 overflow-y-auto">
+            <h2 className="text-center font-bold text-2xl my-3">
+              Preview Email Template
+            </h2>
+            <section className="flex flex-col w-full justify-center align-center gap-2 p-4 text-[#fff]">
+              <iframe
+                srcDoc={htmlContent}
+                title="Email Template Preview"
+                className="min-h-[25em] h-fit w-full bg-allotrix-bg"
+              />
+            </section>
+            <aside className="flex w-[90%] gap-4 items-center px-3">
+              <button
+                onClick={() => setOpen(false)}
+                className="bg-allotrix-std w-[50%] rounded-lg px-8 py-2 my-5"
+              >
+                Close
+              </button>
+            </aside>
+          </div>
+        )}
+      </Popup>
+    </div>
+  );
+};
+
+export default EmailTemplateCard;
