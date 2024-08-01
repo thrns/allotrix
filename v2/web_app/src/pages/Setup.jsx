@@ -27,3 +27,32 @@ const Setup = () => {
           navigate("/dashboard");
         } 
       }
+    }
+
+    checkUserMatrix();
+  }, []);
+
+  const components = [ <AddCommittee />, <Constraints />,<Agenda/>,  <InputMethod />, <CustomInput/>, <EmailPref/>, <AutomationPref/>, <FinishingPage/>];
+
+  return (
+    <main className='bg-allotrix-setup font-allotrix-font min-h-[100vh] h-full w-full overflow-y-scroll'>      
+      <section className='py-20 w-full px-36 flex flex-col'>
+        <aside className={`flex items-center justify-center gap-4 w-full pb-12 ${currentStep === 7 && 'hidden'}`}>
+          <div className="bg-[#242529] w-full rounded-full h-2.5">
+            <div className="bg-allotrix-std h-2.5 rounded-full transition-all duration-100 ease-out" style={{ width: `${((currentStep+2) / components.length) * 100}%` }} />
+          </div>
+          <p className='text-allotrix-text font-bold font-allotrix-font'>
+            {
+              Math.floor(((currentStep+2) / components.length) * 100)
+            }%
+          </p>
+        </aside>
+        {
+          components[currentStep]
+        }
+      </section>
+    </main>
+  )
+}
+
+export default Setup;
