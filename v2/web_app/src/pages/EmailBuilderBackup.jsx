@@ -646,3 +646,651 @@ const EmailBuilder = () => {
               >
                 <FaArrowLeft />
               </button>
+              <h3 className={`${isHovered ? 'flex' : 'hidden'} text-[white]`}>Style</h3>
+            </div>
+            <div className="flex flex-col items-start gap-4">
+              {selectedComponentType === componentTypes.BODY ? (
+                <>
+                  {renderStyleOption(
+                    'Display',
+                    <FaExpandArrowsAlt />,
+                    <select
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      value={bodyStyle.display || 'block'}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setSelectedDisplay(value);
+                        handleSidebarStyleChange({ display: value });
+                      }}
+                    >
+                      <option value="block">Block</option>
+                      <option value="inline">Inline</option>
+                      <option value="inline-block">Inline-Block</option>
+                      <option value="flex">Flex</option>
+                      <option value="grid">Grid</option>
+                    </select>,
+                    bodyStyle.display,
+                    isHovered
+                  )}
+                  {renderAdditionalBodyOptions()}
+                  {renderStyleOption(
+                    'Background Color',
+                    <FaPalette />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="color"
+                      value={bodyStyle.backgroundColor || '#ffffff'}
+                      onChange={(e) => handleSidebarStyleChange({ backgroundColor: e.target.value })}
+                    />,
+                    bodyStyle.backgroundColor,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Font Family',
+                    <FaFont />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={bodyStyle.fontFamily || ''}
+                      placeholder="e.g., Arial, sans-serif"
+                      onChange={(e) => handleSidebarStyleChange({ fontFamily: e.target.value })}
+                    />,
+                    bodyStyle.fontFamily,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Font Size',
+                    <FaTextHeight />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="10"
+                      max="100"
+                      value={parseInt(bodyStyle.fontSize) || 16}
+                      onChange={(e) => handleSidebarStyleChange({ fontSize: `${e.target.value}px` })}
+                    />,
+                    bodyStyle.fontSize,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Color',
+                    <FaPalette />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="color"
+                      value={bodyStyle.color || '#000000'}
+                      onChange={(e) => handleSidebarStyleChange({ color: e.target.value })}
+                    />,
+                    bodyStyle.color,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Margin',
+                    <FaArrowsAltH />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={bodyStyle.margin || ''}
+                      placeholder="e.g., 20px"
+                      onChange={(e) => handleSidebarStyleChange({ margin: e.target.value })}
+                    />,
+                    bodyStyle.margin,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Padding',
+                    <FaArrowsAltV />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="0"
+                      max="100"
+                      value={parseInt(bodyStyle.padding) || 0}
+                      onChange={(e) => handleSidebarStyleChange({ padding: `${e.target.value}px` })}
+                    />,
+                    bodyStyle.padding,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Line Height',
+                    <FaRulerVertical />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="1"
+                      max="3"
+                      step="0.1"
+                      value={parseFloat(bodyStyle.lineHeight) || 1.5}
+                      onChange={(e) => handleSidebarStyleChange({ lineHeight: e.target.value })}
+                    />,
+                    bodyStyle.lineHeight,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Text Align',
+                    <FaAlignLeft />,
+                    <select
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      value={bodyStyle.textAlign || 'left'}
+                      onChange={(e) => handleSidebarStyleChange({ textAlign: e.target.value })}
+                    >
+                      <option value="left">Left</option>
+                      <option value="center">Center</option>
+                      <option value="right">Right</option>
+                      <option value="justify">Justify</option>
+                    </select>,
+                    bodyStyle.textAlign,
+                    isHovered
+                  )}
+                </>
+              ) : selectedComponentId !== null ? (
+                <>
+                  {renderStyleOption(
+                    'Display',
+                    <FaExpandArrowsAlt />,
+                    <select
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      value={sidebarStyle.display || 'block'}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setSelectedDisplay(value);
+                        handleSidebarStyleChange({ display: value });
+                      }}
+                    >
+                      <option value="block">Block</option>
+                      <option value="inline">Inline</option>
+                      <option value="inline-block">Inline-Block</option>
+                      <option value="flex">Flex</option>
+                      <option value="grid">Grid</option>
+                    </select>,
+                    sidebarStyle.display,
+                    isHovered
+                  )}
+                  {renderAdditionalComponentOptions()}
+                  {renderStyleOption(
+                    'Font Family',
+                    <FaFont />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={sidebarStyle.fontFamily || ''}
+                      placeholder="e.g., Arial, sans-serif"
+                      onChange={(e) => handleSidebarStyleChange({ fontFamily: e.target.value })}
+                    />,
+                    sidebarStyle.fontFamily,
+                    isHovered
+                  )}
+                  { !isContainer && renderStyleOption(
+                    'Font Size',
+                    <FaTextHeight />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="10"
+                      max="100"
+                      value={parseInt(sidebarStyle.fontSize) || 16}
+                      onChange={(e) => handleSidebarStyleChange({ fontSize: `${e.target.value}px` })}
+                    />,
+                    sidebarStyle.fontSize,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Font Weight',
+                    <FaFont />,
+                    <select
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      value={sidebarStyle.fontWeight || 'normal'}
+                      onChange={(e) => handleSidebarStyleChange({ fontWeight: e.target.value })}
+                    >
+                      <option value="normal">Normal</option>
+                      <option value="bold">Bold</option>
+                      <option value="bolder">Bolder</option>
+                      <option value="lighter">Lighter</option>
+                    </select>,
+                    sidebarStyle.fontWeight,
+                    isHovered
+                  )}
+                  {!isContainer && renderStyleOption(
+                    'Color',
+                    <FaPalette />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="color"
+                      value={sidebarStyle.color || '#000000'}
+                      onChange={(e) => handleSidebarStyleChange({ color: e.target.value })}
+                    />,
+                    sidebarStyle.color,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Text Align',
+                    <FaAlignLeft />,
+                    <select
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      value={sidebarStyle.textAlign || 'left'}
+                      onChange={(e) => handleSidebarStyleChange({ textAlign: e.target.value })}
+                    >
+                      <option value="left">Left</option>
+                      <option value="center">Center</option>
+                      <option value="right">Right</option>
+                      <option value="justify">Justify</option>
+                    </select>,
+                    sidebarStyle.textAlign,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Margin',
+                    <FaArrowsAltH />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="0"
+                      max="100"
+                      value={parseInt(sidebarStyle.margin) || 0}
+                      onChange={(e) => handleSidebarStyleChange({ margin: `${e.target.value}px` })}
+                    />,
+                    sidebarStyle.margin,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Padding',
+                    <FaArrowsAltV />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="0"
+                      max="100"
+                      value={parseInt(sidebarStyle.padding) || 0}
+                      onChange={(e) => handleSidebarStyleChange({ padding: `${e.target.value}px` })}
+                    />,
+                    sidebarStyle.padding,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Border',
+                    <FaBorderStyle />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={sidebarStyle.border || ''}
+                      placeholder="e.g., 1px solid #ddd"
+                      onChange={(e) => handleSidebarStyleChange({ border: e.target.value })}
+                    />,
+                    sidebarStyle.border,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Border Radius',
+                    <FaArrowsAltH />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="0"
+                      max="50"
+                      value={parseInt(sidebarStyle.borderRadius) || 0}
+                      onChange={(e) => handleSidebarStyleChange({ borderRadius: `${e.target.value}px` })}
+                    />,
+                    sidebarStyle.borderRadius,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Background Color',
+                    <FaPalette />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="color"
+                      value={sidebarStyle.backgroundColor || '#ffffff'}
+                      onChange={(e) => handleSidebarStyleChange({ backgroundColor: e.target.value })}
+                    />,
+                    sidebarStyle.backgroundColor,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Line Height',
+                    <FaRulerVertical />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="1"
+                      max="3"
+                      step="0.1"
+                      value={parseFloat(sidebarStyle.lineHeight) || 1.5}
+                      onChange={(e) => handleSidebarStyleChange({ lineHeight: e.target.value })}
+                    />,
+                    sidebarStyle.lineHeight,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Letter Spacing',
+                    <FaRulerHorizontal />,
+                    <input
+                      type="range"
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      min="0"
+                      max="10"
+                      step="0.1"
+                      value={parseFloat(sidebarStyle.letterSpacing) || 0}
+                      onChange={(e) => handleSidebarStyleChange({ letterSpacing: `${e.target.value}px` })}
+                    />,
+                    sidebarStyle.letterSpacing,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Width',
+                    <FaArrowsAltH />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={sidebarStyle.width || ''}
+                      placeholder="e.g., 100%"
+                      onChange={(e) => handleSidebarStyleChange({ width: e.target.value })}
+                    />,
+                    sidebarStyle.width,
+                    isHovered
+                  )}
+                  {renderStyleOption(
+                    'Height',
+                    <FaArrowsAltV />,
+                    <input
+                      className="text-[black] pr-2 pl-2 rounded-md"
+                      type="text"
+                      value={sidebarStyle.height || ''}
+                      placeholder="e.g., 100%"
+                      onChange={(e) => handleSidebarStyleChange({ height: e.target.value })}
+                    />,
+                    sidebarStyle.height,
+                    isHovered
+                  )}
+                </>
+              ) : (
+                <div>Please select a component to style.</div>
+              )}
+            </div>
+          </div>
+        );
+      case 'actions':
+        return (
+          <div className="flex flex-col gap-2">
+           <div className="flex gap-2 p-2 justify-between items-center bg-[#18191b]">
+              <button
+                className="p-2 rounded-md text-[white] bg-allotrix-std"
+                onClick={() => setActiveTab('')}
+              >
+                <FaArrowLeft />
+              </button>
+              <h3 className={`${isHovered ? 'flex' : 'hidden'} text-[white]`}>Actions</h3>
+            </div>
+            {selectedComponentType === componentTypes.BUTTON ||
+            selectedComponentType === componentTypes.IMAGE ||
+            selectedComponentType === componentTypes.AVATAR ? (
+              <div>
+                <label className="flex gap-2">
+                  Href:
+                  <input
+                    type="text"
+                    className="text-[black] pr-2 pl-2 rounded-md"
+                    placeholder="Enter URL"
+                    value={sidebarStyle.href || ''}
+                    onChange={(e) => handleSidebarStyleChange({ href: e.target.value })}
+                  />
+                </label>
+              </div>
+            ) : <div>Please select a component to add actions.</div>}
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  useEffect(() => {
+    if (iframeRef.current) {
+      const iframeDocument = iframeRef.current.contentDocument;
+      if (iframeDocument) {
+        const contentDiv = iframeDocument.querySelector("#content");
+
+        const findNestedNode = (id, rootNode) => {
+          if (!rootNode) return null;
+          if (rootNode.id === id) return rootNode;
+          for (let child of rootNode.children) {
+            const result = findNestedNode(id, child);
+            if (result) return result;
+          }
+          return null;
+        };
+
+        const removeHighlightClass = (node) => {
+          if (node) {
+            node.classList.remove("highlight");
+            Array.from(node.children).forEach((child) =>
+              removeHighlightClass(child)
+            );
+          }
+        };
+
+        removeHighlightClass(contentDiv);
+
+        if (selectedComponentId !== null) {
+          const selectedNode = findNestedNode(selectedComponentId, contentDiv);
+          if (selectedNode) {
+            selectedNode.classList.add("highlight");
+          }
+        }
+      }
+    }
+  }, [selectedComponentId]);
+
+  const handleOnDragEnd = (result) => {
+    const { source, destination } = result;
+    if (!destination) return;
+
+    const reorder = (list, startIndex, endIndex) => {
+      const result = Array.from(list);
+      const [removed] = result.splice(startIndex, 1);
+      result.splice(endIndex, 0, removed);
+      return result;
+    };
+
+    const reorderNestedComponents = (components, sourceId, destinationId) => {
+      if (components.id === sourceId) {
+        components.components = reorder(
+          components.components,
+          source.index,
+          destination.index
+        );
+      } else {
+        components.components.forEach((component) => {
+          reorderNestedComponents(component, sourceId, destinationId);
+        });
+      }
+    };
+
+    const newComponents = { ...components };
+    reorderNestedComponents(
+      newComponents,
+      source.droppableId,
+      destination.droppableId
+    );
+    setComponents(newComponents);
+    updateHtmlContent(newComponents);
+  };
+
+  const renderComponent = (component, path) => {
+    return (
+      <Draggable
+        key={component.id}
+        draggableId={component.id}
+        index={path[path.length - 1]}
+      >
+        {(provided) => (
+          <div
+            ref={provided.innerRef}
+            {...provided.draggableProps}
+            {...provided.dragHandleProps}
+            className={`component flex flex-col ${
+              component.type.toLowerCase() === "container"
+                ? "bg-allotrix-std border-2 border-allotrix-bg"
+                : "bg-[#18191b]"
+            }  rounded-sm p-4 gap-2`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedComponentId(component.id);
+              setSelectedComponentType(component.type);
+              setSidebarStyle(component.style);
+            }}
+          >
+            <label className="flex justify-between gap-2">
+              {component.type} <MdOutlineDragIndicator />
+            </label>
+            {component.type === componentTypes.IMAGE ||
+            component.type === componentTypes.AVATAR ? (
+              <input
+                className="text-[black] pl-2 pr-2"
+                type="file"
+                accept="image/*"
+                onChange={(e) =>
+                  handleFileChange(component.id, e.target.files[0])
+                }
+              />
+            ) : component.type === componentTypes.DIVIDER ? (
+              <span>Divider</span>
+            ) : component.type === componentTypes.SPACER ? (
+              <textarea
+                className="text-[black] pl-2 pr-2 rounded-md"
+                placeholder="Height (e.g., 20px)"
+                value={component.content}
+                onChange={(e) => updateComponent(component.id, e.target.value)}
+              />
+            ) : component.type === componentTypes.CONTAINER ? (
+              <Droppable droppableId={component.id} type={component.id}>
+                {(provided) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    className="container"
+                    style={component.style}
+                  >
+                    {component.components.map((childComponent, childIndex) =>
+                      renderComponent(childComponent, [...path, childIndex])
+                    )}
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            ) : (
+              <textarea
+                className="text-[black] pl-2 pr-2 rounded-md"
+                value={component.content}
+                onChange={(e) => updateComponent(component.id, e.target.value)}
+              />
+            )}
+            <button
+              className={`flex items-center justify-center gap-2 ${
+                component.type.toLowerCase() === "container"
+                  ? "bg-[#18191b]"
+                  : "bg-allotrix-std"
+              } p-2 rounded-md`}
+              onClick={() => removeComponent(component.id)}
+            >
+              Delete Component
+              <AiFillDelete />
+            </button>
+          </div>
+        )}
+      </Draggable>
+    );
+  };
+
+  return (
+    <main className="bg-allotrix-setup font-allotrix-font min-h-[100vh] md:h-[100%] w-full text-[white] overflow-y-scroll">
+      <section className="pt-20 pb-8 w-full md:h-full md:px-2 px-3 flex gap-2 ">
+        <EmailBuilderSidebar activeTab={activeTab} setActiveTab={setActiveTab} renderTabContent={renderTabContent} />
+        <DragDropContext onDragEnd={handleOnDragEnd}>
+          <Droppable droppableId={components.id} type="COMPONENT">
+            {(provided) => (
+              <div
+                className="builder"
+                {...provided.droppableProps}
+                ref={provided.innerRef}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedComponentId(null);
+                }}
+              >
+                {components.components.map((component, index) =>
+                  renderComponent(component, [index])
+                )}
+                {provided.placeholder}
+              </div>
+            )}
+          </Droppable>
+        </DragDropContext>
+        <div
+          className="preview flex flex-col gap-2"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex justify-between p-2 bg-[#18191b] ">
+            <h3 className="p-2 text-[white]">Preview</h3>
+            <button className="p-2 text-allotrix-std" onClick={handleFullscreenClick}>
+              <AiOutlineFullscreen />
+            </button>
+          </div>
+          <iframe
+            ref={iframeRef}
+            title="Email Preview"
+            style={{
+              width: "100%",
+              height: "600px",
+              border: "1px solid black",
+            }}
+          />
+          <button className="bg-allotrix-std p-2 flex items-center gap-2 rounded-md">
+            <FaArrowAltCircleUp />
+            Set as Allotment Email
+          </button>
+          <button className="bg-[#18191b] p-2 flex items-center gap-2 rounded-md">
+            <IoReloadCircle />
+            Set as Re-Allotment Email
+          </button>
+          <button
+            className="bg-[#18191b] p-2 flex items-center gap-2 rounded-md"
+            onClick={downloadHtmlFile}
+          >
+            <FaFileDownload />
+            Download Template
+          </button>
+        </div>
+      </section>
+      <Popup
+      contentStyle={{ background: 'transparent', border: 'none', display:'flex', justifyContent: 'center', alignItems: 'center'}}
+        open={isFullscreenPopupOpen}
+        onClose={() => setIsFullscreenPopupOpen(false)}
+        overlayStyle={{ background: 'rgba(0, 0, 0, .5)' }}
+        modal
+        nested
+      >
+        <div className="modal-content bg-[#232323] text-[white] p-4 rounded-lg w-[80vw]">
+          <h2 className="text-center font-bold text-2xl my-3">Fullscreen Preview</h2>
+          <iframe
+            ref={iframeRef2}
+            title="Email Fullscreen Preview"
+            srcDoc={exportedHtml}
+            style={{
+              width: "100%",
+              height: "80vh",
+              border: "1px solid black",
+            }}
+          />
+          <button
+            className="bg-allotrix-std py-2 px-4 rounded-md mt-4"
+            onClick={() => setIsFullscreenPopupOpen(false)}
+          >
+            Close
+          </button>
+        </div>
+      </Popup>
+    </main>
+  );
+};
+
+export default EmailBuilder;
