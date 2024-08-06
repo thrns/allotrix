@@ -44,3 +44,48 @@ const EmailTemplates = () => {
                     ? "bg-allotrix-std"
                     : "bg-[#18191b]"
                 } rounded-md px-4 py-1 w-auto`}
+              >
+                Re-Allotment
+              </button>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="bg-[#18191b] text-white rounded-sm px-2 py-1 w-auto"
+              >
+                <option value="Free">Free</option>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <aside className="flex flex-wrap gap-2 justify-start">
+
+          {filteredTemplates.length === 0 ? (
+            <p className="self-center">No templates found</p>
+          ) : (
+            templatesToShow[selectedCategory.toLowerCase()]?.map((templates) =>
+
+              Object.values(templates)?.map((template, index) => (
+                <>
+                  <EmailTemplateCard
+                    key={`${index}`}
+                    htmlContent={template}
+                    subscription={selectedCategory.toLowerCase()}
+                    mySubscription={subscription}
+                  />
+                </>
+              ))
+            )
+          )}
+        </aside>
+      </section>
+    </main>
+  );
+};
+
+export default EmailTemplates;
+{
+  /*  */
+}
