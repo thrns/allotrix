@@ -47,3 +47,52 @@ const CommitteeMatrix = ({ openSidebar, setOpenSidebar }) => {
                         filteredCommittees.map((committee, index) => (
                             <MatrixCommitteeItem key={index} name={committee.committeeName} size={committee.leastPertinent?.length + committee.moderatelyPertinent?.length + committee.mostPertinent?.length} />
                         ))
+                    }
+                    {
+                        filteredCommittees.length === 0 && searchTerm && (
+                            <h2 className='text-center text-[gray]'>
+                                Committees of name <strong>"{searchTerm}"</strong> not found
+                            </h2>
+                        )
+                    }
+                    {
+                        filteredCommittees.length === 0 && !searchTerm && (
+                            <h2 className='text-center text-[gray]'>
+                                Fetching Committees...
+                            </h2>
+                        )
+                    }
+                </div> */}
+               <div className="flex flex-col p-10 gap-4 bg-[#18191B] rounded-lg">
+  {
+    Object.entries(filteredCommittees).map(([key, committee], index) => (
+      <MatrixCommitteeItem 
+        key={index} 
+        name={key} // Pass the committee name as key
+        size={(committee.leastPertinent?.length || 0) + (committee.moderatelyPertinent?.length || 0) + (committee.mostPertinent?.length || 0)} 
+      />
+    ))
+  }
+  {
+    Object.keys(filteredCommittees).length === 0 && searchTerm && (
+      <h2 className='text-center text-[gray]'>
+        Committees of name <strong>"{searchTerm}"</strong> not found
+      </h2>
+    )
+  }
+  {
+    Object.keys(filteredCommittees).length === 0 && !searchTerm && (
+      <h2 className='text-center text-[gray]'>
+        Fetching Committees...
+      </h2>
+    )
+  }
+</div>
+
+
+            </section>
+        </main>
+    )
+}
+
+export default CommitteeMatrix;
