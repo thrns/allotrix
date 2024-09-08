@@ -47,3 +47,52 @@ function randomiser(data,pertinancy){
         }
     }
 }
+function data_sort(data,count,i,random){
+    var data2 = data.map(ind => ind[2].toLowerCase().trim())
+    var l = []
+    if (i+1 <= count.length){
+        for (var j in count[i]){
+            var s = [];
+            while(true){
+                var index = data2.indexOf(count[i][j].toLowerCase().trim());
+                if (count[i][j] == "" && count[i][j] == "-"){
+                    if (random[0] && (data.length != 0)){ //only one country is allowed
+                        var index = randomiser(data,random[1]);
+                        s.push(data[index]);
+                        
+                        //deleting element
+                        var dat_1 = data.splice(0,index);
+                        var dat_2 = data.splice(1,data.length);
+                        data = dat_1.concat(dat_2);
+                        var dat_1 = data2.splice(0,index);
+                        var dat_2 = data2.splice(1,data2.length);
+                        data2 = dat_1.concat(dat_2);    
+                        break;  
+                    }else{
+                        break;
+                    }
+                }else if (index == -1){
+                    break;
+                }
+                s.push(data[index]);
+                
+                //deleting element
+                var dat_1 = data.splice(0,index);
+                var dat_2 = data.splice(1,data.length);
+                data = dat_1.concat(dat_2);
+    
+    
+                var dat_1 = data2.splice(0,index);
+                var dat_2 = data2.splice(1,data2.length);
+                data2 = dat_1.concat(dat_2);                
+            }
+            l.push(s);
+        }
+        l.push(data);
+    }else{
+
+        //what do to here
+        l.push(data);
+    }
+    return l;
+}
