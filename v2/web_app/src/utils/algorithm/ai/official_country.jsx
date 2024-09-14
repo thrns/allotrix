@@ -36,3 +36,40 @@ function error_manager(data){
       break;
     }
     old_data = data;
+    data = data.slice(index).trim();
+  }
+  return data;
+}
+  
+  
+function array_giver(cout){
+  var countries = [];
+  while (true){
+
+     //before updating sheets check if alloting is true
+
+     const isAlloting = localStorage.getItem("alloting");
+
+     if (isAlloting == "false") {
+       console.log("Alloting is false, not updating sheets");
+       return;
+     }
+     
+    var index = cout.indexOf(',');
+    if (index == -1){
+      var c = cout.slice(0,index).trim();
+      var d = c.slice(1,c.length);
+      countries.push(d);
+      break;
+    }
+    var c = cout.slice(0,index).trim();
+    var d = c.slice(1,c.length-1)
+    countries.push(d);
+    cout = cout.slice(index+1,cout.length);
+  }
+  return countries;
+}
+
+
+//var r = await official_country_maker(['india']);
+//console.log(r);
