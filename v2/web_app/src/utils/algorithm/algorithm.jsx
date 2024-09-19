@@ -85,3 +85,89 @@ export async function output_maker(row,header,allotment){
 async function official_c_maker(countries,committees){
   const non_comm = ["aippm" , "us senate" ,"lok sabha" ,"tnla","icc","icj","us congress","ccc","continue crisis committee","ipc","ipj","ipp","photography","journalism", "ad hoc"];
   console.log("committees:", committees)
+  for(var com in committees){
+    if (non_comm.indexOf(committees[com].toLowerCase().trim()) == -1 ){
+      var off_count = [];
+      var count = await official_country_maker(countries[com]);
+
+
+      for (var c in countries[com]){
+        if (countries[com][c] == ""){
+          off_count.push("");
+        }else{
+          off_count.push(count[0]);
+          count = count.slice(1);
+        }
+      }
+      countries[com] = off_count;
+
+    }
+  }  
+  console.log(countries);
+  return countries;
+  //return out;
+}
+function committee_norm(commitees){
+  for (var comm in commitees){
+    if (commitees[comm].indexOf("-") != -1){ //double delegate checker
+      var c1 = commitees[comm].slice(0,commitees[comm].indexOf("-")).toUpperCase();
+      var c2  = commitees[comm].slice(commitees[comm].indexOf("-")).split(" ");
+
+      for (var word = 1 ;word < 3;word +=1){
+          c2[word] = c2[word][0].toUpperCase().concat(c2[word].slice(1).toLowerCase())
+      }
+      c2 = c2[0]+ " " + c2[1] + " " + c2[2];
+      commitees[comm] = c1.concat(c2);
+    }else{
+      commitees[comm] = commitees[comm].toUpperCase()
+    }
+  }
+  return commitees;
+}
+export async function algorithm(row,head,data,algo_type,all_data){ //row,headerrow
+
+   //before updating sheets check if alloting is true
+
+   const isAlloting = localStorage.getItem("alloting");
+
+   if (isAlloting == "false") {
+     return;
+   }
+   
+  var f = formula(row,head[0],all_data);
+  var k = await norm(row,head[0],head[1],all_data);
+
+  //normalizing commitee names
+  k[0] = committee_norm(k[0]);
+  //sorting out non county committees
+  k[1] = await official_c_maker(k[1],k[0]);
+  
+  var data_c  = JSON.parse(JSON.stringify(data));  //copy of the data
+
+
+  //commitee
+  var l = await committee(data_c,k[0]); //list of data after sorting committees
+  //country
+  //new feature ...randomiser
+  var random = [true,k[2]]; // index 0:switch feature on or off //index 1: is the pertinancy
+
+
+  var co = country(l,k[1],random); //list of all data after sorting countries
+
+  //pertinancy
+  var order = ['mostPertinent','moderatelyPertinent','leastPertinent'];
+  var h  = await pertinancy(co,k[2],order);
+
+  order = order.slice(order.indexOf(k[2])); //order of pertinency (user eligibility in pertinencies)
+
+  //output
+  var u_data = [k[0],k[1],order]  // always comm,country,pertinancy order
+  var o = ['committee','country','pertinancy']
+  var p = await output(h,o,u_data,algo_type,all_data);
+
+
+  return p;
+}
+
+
+
