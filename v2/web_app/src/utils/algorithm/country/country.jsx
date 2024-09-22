@@ -1,0 +1,49 @@
+import { IoEllipseSharp } from "react-icons/io5";
+
+function dim_finder(data){
+    var i = 0;
+    var lim = data;
+    while (true){
+        if (lim.length != 0){
+            if (lim[0] == lim){
+                i -= 1;
+                break;
+            }
+            i+=1;
+
+        }else{ //length of list is zero
+            i += 2
+            break
+
+        }
+            
+        lim = lim[0];
+    }
+    return i
+}
+
+
+export  function country(data,count,random){
+    var depth = dim_finder(data);
+    if (depth == 2){
+        var d = data_sort(data,pert,order);
+    }else if(depth == 3){
+        var d = []
+        for (var i in data){ //index is a string
+            d.push(data_sort(data[i],count,Number(i),random));
+        }
+    }
+
+    return d;
+}
+function randomiser(data,pertinancy){
+    var perts = ["mostPertinent","moderatelyPertinent","leastPertinent"];
+    perts = perts.slice(perts.indexOf(pertinancy));
+    for (var perti in perts){
+        for (var i in data){
+            if (data[i][1] == perts[perti]){
+                return Number(i);
+            }
+        }
+    }
+}
