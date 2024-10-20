@@ -98,3 +98,97 @@ const MainApp = () => {
       setPreload(false);
     }, 2500);
   }, []);
+
+  return (
+    <>
+      {!isLoginPage && <Navbar openSidebar={openSidebar} />}
+      <main className="flex h-screen">
+        {preload && <Preloader />}
+        {!isLoginPage && (
+          <Sidebar openSidebar={openSidebar} setOpenSidebar={setOpenSidebar} />
+        )}
+        <div className="flex flex-col flex-1">
+          <Routes>
+            <Route path="/" element={<Remember />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/setup" element={<Setup />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/audit-log" element={<Audit />} />
+            <Route path="/waitlist" element={<Waitlist />} />
+            <Route path="/emailtemplates" element={<EmailTemplates />} />
+            <Route path="/emailbuilder" element={<EmailBuilder />} />
+
+            <Route
+              path="/verify-allotments"
+              element={
+                <VerifyAllots
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route
+              path="/verify-allotments/:committeeName"
+              element={
+                <VerifyAllotDelegates
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route
+              path="/committee"
+              element={
+                <Committee
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route
+              path="/countrymatrix"
+              element={
+                <CommitteeMatrix
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route
+              path="/countrymatrix/:committee"
+              element={
+                <CountryMatrix
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route path="/addnewcommittee" element={<AddNewCommittee />} />
+            <Route
+              path="/reallotment"
+              element={
+                <Reallotment
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route
+              path="/reallotment/:committeeName"
+              element={
+                <ReallotDelegates
+                  openSidebar={openSidebar}
+                  setOpenSidebar={setOpenSidebar}
+                />
+              }
+            />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+        </div>
+      </main>
+      <Toaster position="bottom-right" reverseOrder={false} />
+    </>
+  );
+};
+
+export default App;
