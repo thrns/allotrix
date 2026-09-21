@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allotrix system overview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0e13;
+        --panel: #131821;
+        --panel-2: #18202c;
+        --line: #2b3848;
+        --muted: #8b99ab;
+        --text: #f4f7fb;
+        --red: #ef4036;
+        --cyan: #5eead4;
+        --blue: #75a7ff;
+        --gold: #f4c76c;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Avenir Next", Avenir, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .frame {
+        position: relative;
+        height: 100%;
+        padding: 66px 76px 58px;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(94, 234, 212, .12), transparent 26%),
+          radial-gradient(circle at 8% 92%, rgba(239, 64, 54, .11), transparent 27%),
+          linear-gradient(135deg, #0b0e13 0%, #0d1118 55%, #0a0d12 100%);
+      }
+
+      .topbar, .content, .footer { position: relative; z-index: 1; }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 52px;
+      }
+
+      .eyebrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 18px;
+        font-weight: 650;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--red); }
+
+      .version {
+        border: 1px solid #304052;
+        border-radius: 999px;
+        padding: 9px 14px;
+        color: #aab9ca;
+        font-size: 15px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .intro { padding-bottom: 34px; }
+
+      h1 {
+        max-width: 600px;
+        margin: 0 0 22px;
+        font-size: 82px;
+        line-height: .94;
+        letter-spacing: -.065em;
+      }
+
+      .lede {
+        max-width: 540px;
+        margin: 0;
+        color: #b7c2d0;
+        font-size: 25px;
+        line-height: 1.35;
+      }
+
+      .accent-line { width: 96px; height: 6px; margin: 34px 0 30px; border-radius: 999px; background: var(--red); }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 570px;
+      }
+
+      .fact {
+        min-height: 90px;
+        padding: 15px 16px;
+        border: 1px solid #253141;
+        border-radius: 14px;
+        background: rgba(18, 24, 33, .76);
+      }
+
+      .fact strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 16px; }
+      .fact span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+      .system {
+        position: relative;
+        min-height: 520px;
+        padding: 26px;
+        border: 1px solid #273748;
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(19, 24, 33, .92), rgba(13, 18, 25, .84));
+        box-shadow: 0 26px 80px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.035);
+      }
+
+      .system-label { color: #75879b; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+      .diagram {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(86px, 1fr));
+        gap: 150px 24px;
+        align-content: space-between;
+        height: 430px;
+        margin-top: 22px;
+      }
+
+      .node {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        min-height: 86px;
+        padding: 14px 15px;
+        border: 1px solid #344657;
+        border-radius: 14px;
+        background: #141c27;
+        box-shadow: 0 12px 24px rgba(0,0,0,.2);
+      }
+
+      .node small { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .node strong { margin-top: 7px; font-size: 17px; letter-spacing: -.02em; }
+      .node em { margin-top: 4px; color: #a8b7c8; font-size: 12px; font-style: normal; }
+      .node.primary { background: #17202c; }
+      .node.support { min-height: 86px; background: #111822; opacity: .9; }
+      .node.ui { border-color: rgba(117,167,255,.7); }
+      .node.api { border-color: rgba(239,64,54,.7); }
+      .node.sheets { border-color: rgba(94,234,212,.7); }
+      .node.matrix { border-color: rgba(244,199,108,.62); }
+      .node.firebase { border-color: rgba(117,167,255,.62); }
+      .node.mail { border-color: rgba(94,234,212,.62); }
+
+      .node .glyph { display: flex; align-items: center; gap: 8px; }
+      .glyph::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); }
+      .api .glyph::before { background: var(--red); }
+      .sheets .glyph::before, .mail .glyph::before { background: var(--cyan); }
+      .matrix .glyph::before { background: var(--gold); }
+
+      .footer {
+        position: absolute;
+        right: 76px;
+        bottom: 46px;
+        left: 76px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #687b90;
+        font-size: 14px;
+      }
+
+      .footer span:last-child { color: #9aaabc; }
+    </style>
+  </head>
+  <body>
+    <main class="frame" aria-label="Allotrix system overview">
+      <header class="topbar">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Engineering overview</div>
+        <div class="version">v2 web app + API · v1 desktop legacy</div>
+      </header>
+
+      <section class="content">
+        <header class="intro">
+          <h1>Allotrix</h1>
+          <p class="lede">A delegate-allocation workspace for Model UN registration, matrix management, verification, reallotment, and email operations.</p>
+          <div class="accent-line" aria-hidden="true"></div>
+          <section class="facts" aria-label="System facts">
+            <article class="fact"><strong>React + Vite console</strong><span>Setup, dashboard, matrices, waitlist, audit, and email surfaces.</span></article>
+            <article class="fact"><strong>Express worker API</strong><span>Google Sheets/Drive and SMTP work runs behind route-level workers.</span></article>
+            <article class="fact"><strong>Firebase state</strong><span>Auth, Firestore records, Realtime Database matrix data, and Storage.</span></article>
+            <article class="fact"><strong>Ranked allocation</strong><span>Committee, country, and pertinency ordering with waitlist and AI fallback paths.</span></article>
+          </section>
+        </header>
+
+        <section class="system" aria-label="Allotrix system topology">
+          <div class="system-label">Primary path · read / rank / write</div>
+          <div class="diagram">
+            <article class="node primary ui">
+              <div class="glyph"><small>01 · Read</small></div>
+              <strong>React / Vite</strong>
+              <em>OG + DUP_CHK input</em>
+            </article>
+            <article class="node primary api">
+              <div class="glyph"><small>02 · Rank</small></div>
+              <strong>Allocation engine</strong>
+              <em>committee · country · pertinency</em>
+            </article>
+            <article class="node primary sheets">
+              <div class="glyph"><small>03 · Write</small></div>
+              <strong>Express workers</strong>
+              <em>Sheets + optional email</em>
+            </article>
+
+            <article class="node support matrix">
+              <div class="glyph"><small>State</small></div>
+              <strong>Firebase</strong>
+              <em>Auth · records · matrix</em>
+            </article>
+            <article class="node support firebase">
+              <div class="glyph"><small>Matrix</small></div>
+              <strong>Google Sheets</strong>
+              <em>matrix-* + allotmentMatrix-*</em>
+            </article>
+            <article class="node support mail">
+              <div class="glyph"><small>Delivery</small></div>
+              <strong>SMTP email</strong>
+              <em>Nodemailer / Gmail</em>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>allotrix · code-derived repository map</span>
+        <span>dark UI · red operational accent · data flows first</span>
+      </footer>
+    </main>
+  </body>
+</html>
